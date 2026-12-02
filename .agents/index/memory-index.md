@@ -1,11 +1,12 @@
 ---
-name: memory-index
-description: Index of memory — task records an agent reads to continue work instead of restarting it.
+name: Memory Index
+description: Index of .agents/memory, the task records an agent reads to continue work instead of restarting it.
 ---
 
 # Memory Index
 
 **Scope:** `.agents/memory/`
+**Parent:** [Root Index](root-index.md)
 
 ## Tasks
 
