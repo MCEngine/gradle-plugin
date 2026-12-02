@@ -1,11 +1,12 @@
 ---
-name: project-wiki-index
-description: Index of the human wiki — the pages a plugin maintainer reads to apply, configure and develop the io.github.mcengine.build-logic convention plugin.
+name: Project Wiki Index
+description: Index of the human wiki, the pages a plugin maintainer reads to apply, configure and develop the convention plugin.
 ---
 
 # Project Wiki Index
 
 **Scope:** `wiki/`
+**Parent:** [Root Index](root-index.md)
 
 ## Folders
 

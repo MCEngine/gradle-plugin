@@ -1,6 +1,6 @@
 ---
-name: gradle-convention-plugin
-description: Task record for MCEngine/gradle-plugin 0.1.0 — the io.github.mcengine.build-logic convention plugin that replaces each plugin's duplicated root build.gradle.
+name: Gradle Convention Plugin Task Record
+description: Task record for the first build of the io.github.mcengine.build-logic convention plugin, task by task, through release 0.1.0.
 ---
 
 # Gradle convention plugin
