@@ -26,6 +26,7 @@ description: Orientation for agents in MCEngine/gradle-plugin, covering its iden
 | `src/functionalTest/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPluginFunctionalTest`, the TestKit tests. |
 | `.github/workflows/` | Thin callers of the shared `MCEngine/actions` Publish and Release workflows. |
 | `wiki/` | Human docs, indexed by [`project-wiki-index.md`](../../index/project-wiki-index.md). |
+| `.agents/skills/` | Step-by-step procedures for repeatable tasks, indexed by [`skills-index.md`](../../index/skills-index.md). |
 | `.agents/plans/` | Scratch plans, git-ignored. |
 
 ## Commands
