@@ -68,15 +68,15 @@ tasks.named('check') {
 }
 
 gradlePlugin {
-    website = "https://github.com/${gitOrgName}/${gitRepository}"
+    website = "https://mcengine.github.io/mcengine/gradle-plugin/"
     vcsUrl = "https://github.com/${gitOrgName}/${gitRepository}"
     plugins {
         mcengineBuild {
             id = 'io.github.mcengine.build-logic'
             implementationClass = 'io.github.mcengine.gradleplugin.MCEngineBuildPlugin'
-            displayName = 'MCEngine build logic'
-            description = 'Java 25 toolchain, shared repositories and GitHub Packages publishing for MCEngine-family plugin builds.'
-            tags.set(['minecraft', 'bukkit', 'conventions'])
+            displayName = 'Minecraft plugin build conventions'
+            description = 'Conventions for multi-module Bukkit, Spigot, Paper and Folia plugin builds: Java toolchain, UTF-8, repositories, GitHub Packages publishing with repository-qualified artifactIds, and Shadow for the server jar.'
+            tags.set(['minecraft', 'bukkit', 'spigot', 'paper', 'folia', 'conventions', 'shadow'])
         }
     }
 }
