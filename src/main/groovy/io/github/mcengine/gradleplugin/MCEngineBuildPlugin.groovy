@@ -88,9 +88,6 @@ class MCEngineBuildPlugin implements Plugin<Project> {
         extension.pomUrl.convention(extension.gitOrgName.zip(extension.gitRepository) { String org, String repo ->
             "https://github.com/${org}/${repo}".toString()
         })
-        extension.developerId.convention('jetsadawijit')
-        extension.developerName.convention('jetsadawijit')
-        extension.developerUrl.convention('https://jetsadawijit.github.io')
 
         // The first subproject reads these; a later change would leave the
         // modules configured before it disagreeing with the ones after.
