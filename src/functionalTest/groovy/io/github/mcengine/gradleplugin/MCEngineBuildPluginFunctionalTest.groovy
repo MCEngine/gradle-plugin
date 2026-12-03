@@ -170,7 +170,7 @@ mcengineBuild {
         assertTrue(api.contains('<version>0.2.1</version>'), api)
         assertTrue(api.contains('<name>mcstory-api</name>'), api)
         assertTrue(api.contains('<url>https://github.com/MCIpos/mcstory</url>'), api)
-        assertTrue(api.contains('<id>jetsadawijit</id>'), api)
+        assertTrue(!api.contains('<developers>'), api)
 
         String tools = new File(projectDir, 'tools/build/publications/mavenJava/pom-default.xml').text
         assertTrue(tools.contains('<artifactId>mcstory-tools</artifactId>'), tools)
@@ -197,15 +197,34 @@ mcengineBuild {
     void extensionOverridesThePom() {
         writeRoot('''
 mcengineBuild {
-    pomUrl = 'https://mcoriax.github.io/website'
-    developerId = ''
+    pomUrl = 'https://example.org/docs'
+    developerId = 'example-dev'
+    developerName = 'Example Developer'
+    developerUrl = 'https://example.org'
 }
 ''')
 
         run(':api:generatePomFileForMavenJavaPublication')
 
         String api = new File(projectDir, 'api/build/publications/mavenJava/pom-default.xml').text
-        assertTrue(api.contains('<url>https://mcoriax.github.io/website</url>'), api)
+        assertTrue(api.contains('<url>https://example.org/docs</url>'), api)
+        assertTrue(api.contains('<id>example-dev</id>'), api)
+        assertTrue(api.contains('<name>Example Developer</name>'), api)
+        assertTrue(api.contains('<url>https://example.org</url>'), api)
+    }
+
+    @Test
+    void emptyDeveloperIdLeavesDevelopersOut() {
+        writeRoot('''
+mcengineBuild {
+    developerId = ''
+    developerName = 'Example Developer'
+}
+''')
+
+        run(':api:generatePomFileForMavenJavaPublication')
+
+        String api = new File(projectDir, 'api/build/publications/mavenJava/pom-default.xml').text
         assertTrue(!api.contains('<developers>'), api)
     }
 

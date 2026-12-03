@@ -39,12 +39,12 @@ abstract class MCEngineBuildExtension {
     /** The POM {@code <url>}; {@code https://github.com/{gitOrgName}/{gitRepository}} by default. */
     abstract Property<String> getPomUrl()
 
-    /** The POM developer id; empty leaves the {@code <developers>} block out. */
+    /** The POM developer id; unset by default, and unset or empty leaves the {@code <developers>} block out. */
     abstract Property<String> getDeveloperId()
 
-    /** The POM developer name. */
+    /** The POM developer name; unset by default. */
     abstract Property<String> getDeveloperName()
 
-    /** The POM developer URL. */
+    /** The POM developer URL; unset by default. */
     abstract Property<String> getDeveloperUrl()
 }
