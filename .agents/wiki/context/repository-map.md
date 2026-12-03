@@ -12,9 +12,9 @@ description: Orientation for agents in MCEngine/gradle-plugin, covering its iden
 * It builds the `io.github.mcengine.build-logic` convention plugin, the root `build.gradle`
   that MCEngine-family Minecraft plugins used to copy.
 * Coordinates: group `io.github.mcengine`, artifact `gradle-plugin`.
-* **Version carrier:** `project-version` in `gradle.properties` (currently `0.1.2`).
-  Changelogs live at `wiki/logs/{Major}/{Minor}/{Patch}/CHANGELOG.md`. Only `0.1.0` has one;
-  `v0.1.1` and `v0.1.2` were tagged without a changelog.
+* **Version carrier:** `project-version` in `gradle.properties` (currently `0.2.0`).
+  Changelogs live at `wiki/logs/{Major}/{Minor}/{Patch}/CHANGELOG.md`. `0.1.0` and `0.2.0`
+  have one; `v0.1.1` and `v0.1.2` were tagged without a changelog.
 
 ## Layout
 
