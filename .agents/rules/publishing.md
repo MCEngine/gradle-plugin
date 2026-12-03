@@ -25,4 +25,12 @@ How a consumer's modules are published, and this plugin's own coordinates, are i
 * **The Shadow version on the classpath is the family's Shadow version.** Changing it changes
   every consumer's shaded jar on their next plugin upgrade.
 * **Keep the `gradlePlugin { }` display name, description and tags accurate**, since the
-  Plugin Portal shows them.
+  Plugin Portal shows them. They describe what the plugin does for any multi-module
+  Bukkit, Spigot, Paper or Folia build, not for one organization: the portal rejected
+  0.1.2 as "company-specific or personal" and "trivial".
+* **The portal `website` is the documentation,
+  <https://mcengine.github.io/mcengine/gradle-plugin/>.** Its source is
+  `docs/mcengine/gradle-plugin/` in `MCEngine/mcengine.github.io`; update it with any
+  change a user would notice.
+* **No extension convention names a person or an organization.** The `developer*`
+  properties are unset by default; each consumer sets its own.

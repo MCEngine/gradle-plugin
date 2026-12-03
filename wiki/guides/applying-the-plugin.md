@@ -6,9 +6,9 @@ example; every MCEngine-family plugin has the same layout (`api`, `common`, `too
 
 ## 1. Add the plugin repository to `settings.gradle`
 
-The plugin is published to GitHub Packages, which needs a token even to read. Name that
-repository in `pluginManagement`, beside the Gradle Plugin Portal (where Shadow's own
-dependencies come from):
+From 0.2.0 the plugin is on the Gradle Plugin Portal, so `gradlePluginPortal()` is
+enough. It is also published to GitHub Packages, which needs a token even to read; name
+that repository in `pluginManagement` only to use a version the portal does not have:
 
 ```groovy
 pluginManagement {
