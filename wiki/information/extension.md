@@ -12,9 +12,9 @@ change them.
 | `gitOrgName` | `String` | `git-org-name` from `gradle.properties` |
 | `gitRepository` | `String` | `git-repository` from `gradle.properties` |
 | `pomUrl` | `String` | `https://github.com/{gitOrgName}/{gitRepository}` |
-| `developerId` | `String` | `jetsadawijit`; `''` leaves `<developers>` out of the POM |
-| `developerName` | `String` | `jetsadawijit` |
-| `developerUrl` | `String` | `https://jetsadawijit.github.io` |
+| `developerId` | `String` | unset; unset or `''` leaves `<developers>` out of the POM |
+| `developerName` | `String` | unset |
+| `developerUrl` | `String` | unset |
 
 The two lists start with a value, so both forms work:
 
@@ -27,11 +27,14 @@ mcengineBuild {
 
 ## Examples
 
-MCIdentity, whose POM points at its website:
+A plugin whose POM points at its website and names its developer:
 
 ```groovy
 mcengineBuild {
-    pomUrl = 'https://mcoriax.github.io/website'
+    pomUrl = 'https://example.org/docs'
+    developerId = 'example-dev'
+    developerName = 'Example Developer'
+    developerUrl = 'https://example.org'
 }
 ```
 

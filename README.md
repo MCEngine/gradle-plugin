@@ -1,14 +1,19 @@
 # MCEngine Gradle Plugin
 
-`io.github.mcengine.build-logic` is the convention plugin behind every MCEngine-family
-Minecraft plugin build. A plugin's root `build.gradle` applies it instead of copying the
-same `allprojects { }` / `subprojects { }` block between repositories: the Java 25
-toolchain, UTF-8, `mavenCentral()`, GitHub Packages publishing of the modules it names,
-and Shadow 9.4.1 for the engine jar.
+`io.github.mcengine.build-logic` is a convention plugin for multi-module Minecraft
+server plugin builds on Bukkit, Spigot, Paper and Folia. Applied to the root project, it
+replaces the `allprojects { }` / `subprojects { }` block such builds copy between
+repositories:
+
+* `group` and `version` from `gradle.properties`, and `mavenCentral()` everywhere;
+* the `java` plugin, a Java toolchain (25 by default) and UTF-8 on every module;
+* GitHub Packages publishing for the modules other plugins compile against, with
+  repository-qualified artifactIds (`example-plugin-api`) so two plugins never collide;
+* Shadow 9.4.1 on the module that becomes the server jar.
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.1.0'
+    id 'io.github.mcengine.build-logic' version '0.2.0'
 }
 
 mcengineBuild {
@@ -18,10 +23,18 @@ mcengineBuild {
 
 ## Documentation
 
-- [Applying the plugin](wiki/guides/applying-the-plugin.md),
-  [migrating a plugin](wiki/guides/migrating-a-plugin.md) and
-  [developing the plugin](wiki/guides/developing.md)
-- [What it configures](wiki/information/conventions.md),
-  [the `mcengineBuild { }` extension](wiki/information/extension.md) and
-  [publishing](wiki/information/publishing.md)
-- [Release notes](wiki/logs)
+The full documentation is at <https://mcengine.github.io/mcengine/gradle-plugin/>:
+[getting started](https://mcengine.github.io/mcengine/gradle-plugin/getting-started/),
+[what it configures](https://mcengine.github.io/mcengine/gradle-plugin/conventions/),
+[configuration](https://mcengine.github.io/mcengine/gradle-plugin/configuration/),
+[publishing](https://mcengine.github.io/mcengine/gradle-plugin/publishing/),
+[migrating a build](https://mcengine.github.io/mcengine/gradle-plugin/migrating/) and
+[the change log](https://mcengine.github.io/mcengine/gradle-plugin/logs/).
+
+The same topics are in this repository's [wiki](wiki):
+[applying the plugin](wiki/guides/applying-the-plugin.md),
+[migrating a plugin](wiki/guides/migrating-a-plugin.md),
+[developing the plugin](wiki/guides/developing.md),
+[conventions](wiki/information/conventions.md),
+[the `mcengineBuild { }` extension](wiki/information/extension.md),
+[publishing](wiki/information/publishing.md) and [release notes](wiki/logs).

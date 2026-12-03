@@ -13,7 +13,7 @@ with:
 | `artifactId` | `${rootProject.name}-${project.name}` | `mcstory-api` |
 | `version` | `project-version` | `0.2.1` |
 | POM `<url>` | [`pomUrl`](extension.md) | `https://github.com/MCIpos/mcstory` |
-| POM `<developers>` | the `developer*` properties | `jetsadawijit` |
+| POM `<developers>` | the `developer*` properties, left out while `developerId` is unset | none |
 
 The artifactId is qualified with the repository name because every plugin in a group
 has an `api` module: bare module names would make two plugins publish the same
