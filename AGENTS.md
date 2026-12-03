@@ -34,6 +34,7 @@ the engine module.
 | How the plugin applies its conventions | [`.agents/architecture/plugin-design.md`](.agents/architecture/plugin-design.md) |
 | Functional tests | [`.agents/rules/testing.md`](.agents/rules/testing.md) |
 | Publishing this plugin | [`.agents/rules/publishing.md`](.agents/rules/publishing.md) |
+| Step-by-step procedures for repeatable tasks | [`.agents/index/skills-index.md`](.agents/index/skills-index.md) |
 | Every index | [`.agents/index/root-index.md`](.agents/index/root-index.md) |
 | Prior work | [`.agents/index/memory-index.md`](.agents/index/memory-index.md) |
 
