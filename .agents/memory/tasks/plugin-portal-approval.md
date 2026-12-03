@@ -5,7 +5,7 @@ description: Task record for getting io.github.mcengine.build-logic approved on 
 
 # Plugin Portal approval
 
-**Status:** in progress
+**Status:** released in 0.2.0; resubmit on the portal after Publish
 
 ## Goal
 
