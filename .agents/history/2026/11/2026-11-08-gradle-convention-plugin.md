@@ -1,9 +1,13 @@
 ---
-name: Gradle Convention Plugin Task Record
-description: Task record for the first build of the io.github.mcengine.build-logic convention plugin, task by task, through release 0.1.0.
+name: 2026-11-08 Gradle Convention Plugin
+description: First build of the io.github.mcengine.build-logic convention plugin, task by task, through release 0.1.0.
+tags:
+  - agents/history
+  - area/plugin
+date: 2026-11-08
 ---
 
-# Gradle convention plugin
+# 2026-11-08 Gradle Convention Plugin
 
 **Status:** done
 

@@ -1,42 +1,70 @@
 ---
 name: Agent Entry File
-description: Summary of MCEngine/gradle-plugin for agents, with what the convention plugin does, its boundaries and links to the detailed agent docs.
+description: Entry point for AI agents working in MCEngine/gradle-plugin. Summarizes the repository and links to detailed docs, skills, current state, and history.
+tags:
+  - agents/entry
+updated: 2026-12-04
 ---
 
-# gradle-plugin
+# Agent Entry File
 
-`MCEngine/gradle-plugin` builds `io.github.mcengine.build-logic`, a Gradle convention
-plugin that replaces the root `build.gradle` each MCEngine-family Minecraft plugin used to
-copy. Applied to a plugin's root project, it sets group and version, the Java toolchain and
-repositories on every module, GitHub Packages publishing on the listed modules, and Shadow on
-the engine module.
+> [!info] Audience
+> This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-## Contents
+`MCEngine/gradle-plugin` builds `io.github.mcengine.build-logic`, a Gradle convention plugin that replaces the root `build.gradle` each MCEngine-family Minecraft plugin copied. Applied to a plugin's root project, it sets group and version, the Java toolchain and repositories on every module, GitHub Packages publishing on the listed modules, and Shadow on the engine module. Consumer builds apply it; it is published to GitHub Packages and the Gradle Plugin Portal.
 
-* `src/main/groovy/io/github/mcengine/gradleplugin/`: `MCEngineBuildPlugin` and the
-  `mcengineBuild { }` extension.
-* `src/functionalTest/`: TestKit tests against a sample plugin layout.
-* `build.gradle`: the plugin build and its publishing.
-* `.github/workflows/`: callers of the shared `MCEngine/actions` workflows.
+## Tech Stack
 
-## Key boundaries
+- Groovy plugin with `@CompileStatic`, Java 17 bytecode, from `build.gradle`.
+- Gradle wrapper 9.5.0, `java-gradle-plugin`, `maven-publish`, `com.gradle.plugin-publish` 2.2.1.
+- `com.gradleup.shadow:shadow-gradle-plugin:9.4.1` on the plugin classpath; Gradle TestKit with JUnit Jupiter for tests.
 
-* The plugin runs in the consumer's Gradle daemon, so it targets Java 17 bytecode.
-* Its id, coordinates, extension properties and Shadow version are a contract with every
-  consumer build.
-* It is applied to the root project only.
+## Repository Map
 
-## Where to read next
+| Path | Purpose |
+|------|---------|
+| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin` and the `mcengineBuild { }` extension. |
+| `src/functionalTest/` | TestKit tests against a sample plugin layout. |
+| `build.gradle`, `settings.gradle`, `gradle.properties` | The plugin build, its publishing and `project-version`. |
+| `.github/workflows/` | `publish.yml` and `release.yml`, callers of the shared workflows. |
+| `wiki/` | Human documentation and per-version change logs in `wiki/logs/`. |
 
-| Need | File |
-|---|---|
-| Layout, commands, version carrier, release flow | [`.agents/wiki/context/repository-map.md`](.agents/wiki/context/repository-map.md) |
-| How the plugin applies its conventions | [`.agents/architecture/plugin-design.md`](.agents/architecture/plugin-design.md) |
-| Functional tests | [`.agents/rules/testing.md`](.agents/rules/testing.md) |
-| Publishing this plugin | [`.agents/rules/publishing.md`](.agents/rules/publishing.md) |
-| Step-by-step procedures for repeatable tasks | [`.agents/index/skills-index.md`](.agents/index/skills-index.md) |
-| Every index | [`.agents/index/root-index.md`](.agents/index/root-index.md) |
-| Prior work | [`.agents/index/memory-index.md`](.agents/index/memory-index.md) |
+## Key Boundaries
 
-Branching, commits, pull requests and the plan workflow follow the owner's shared
-conventions and are not restated in this repository.
+- The plugin runs in the consumer's Gradle daemon, so it targets Java 17 bytecode, see [Plugin Build](.agents/gradle-build/plugin-build.md).
+- The plugin id, coordinates, extension properties and Shadow version are public contracts, see [Plugin Publishing](.agents/release/plugin-publishing.md).
+- Subprojects are configured in `beforeEvaluate`, and the plugin applies to the root project only, see [Plugin Design](.agents/plugin/plugin-design.md).
+
+## External Integrations
+
+- Publish and Release call the shared `MCEngine/actions` workflows at `@master`, see [Plugin Publishing](.agents/release/plugin-publishing.md).
+- Consumer builds (such as MCStory) apply `io.github.mcengine.build-logic`; the contract is in [Plugin Design](.agents/plugin/plugin-design.md).
+
+## Documentation
+
+- [Plugin Design](.agents/plugin/plugin-design.md): what the plugin applies and the rules a source change must keep
+- [Plugin Build](.agents/gradle-build/plugin-build.md): identity, build files, version carrier and commands
+- [Functional Tests](.agents/testing/functional-tests.md): the TestKit suite and its rules
+- [Plugin Publishing](.agents/release/plugin-publishing.md): where releases go and the public contracts
+
+## Skills
+
+- [Add an Extension Property](.agents/skills/extension/add-extension-property.md): a new `mcengineBuild { }` setting
+- [Add a Subproject Convention](.agents/skills/conventions/add-subproject-convention.md): a new convention applied to modules
+- [Add a Functional Test](.agents/skills/testing/add-functional-test.md): cover a behavior with TestKit
+- [Release a Version](.agents/skills/release/release-a-version.md): a `release/{version}` pull request
+- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): keep these docs current
+
+## State and History
+
+- [Project Status](.agents/state/project-status.md): current state of the repository
+- [Open Work](.agents/state/open-work.md): in-progress and planned work
+- [Known Issues](.agents/state/known-issues.md): known bugs and limitations
+- [History Index](.agents/history/history-index.md): chronological record of changes
+- [Decisions Index](.agents/decisions/decisions-index.md): significant technical decisions
+
+## Working Rules
+
+- Before starting a task, read Project Status and Open Work.
+- Do not change `project-version` outside a release.
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).

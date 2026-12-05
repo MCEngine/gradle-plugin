@@ -1,9 +1,13 @@
 ---
-name: Plugin Portal Approval Task Record
-description: Task record for getting io.github.mcengine.build-logic approved on the Gradle Plugin Portal, through release 0.2.0.
+name: 2026-12-03 Plugin Portal Approval
+description: Changes made to get io.github.mcengine.build-logic approved on the Gradle Plugin Portal, through release 0.2.0.
+tags:
+  - agents/history
+  - area/release
+date: 2026-12-03
 ---
 
-# Plugin Portal approval
+# 2026-12-03 Plugin Portal Approval
 
 **Status:** released in 0.2.0; resubmit on the portal after Publish
 

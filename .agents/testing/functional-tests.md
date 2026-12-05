@@ -1,0 +1,32 @@
+---
+name: Functional Tests
+description: How the TestKit functional tests of MCEngine/gradle-plugin work, and what a change to the plugin must add.
+tags:
+  - agents/domain
+  - area/testing
+related:
+  - "[[add-functional-test]]"
+  - "[[plugin-design]]"
+source-paths:
+  - src/functionalTest/
+updated: 2026-12-04
+---
+
+# Functional Tests
+
+The only test suite is `src/functionalTest/groovy/io/github/mcengine/gradleplugin/MCEngineBuildPluginFunctionalTest.groovy` (JUnit Jupiter 6.1.0 with Gradle TestKit), run by the `functionalTest` task.
+
+## Rules and Invariants
+
+- **Every behavior change gets a functional test** in `MCEngineBuildPluginFunctionalTest.groovy`.
+- **Tests build an MCStory-shaped sample** (`api`, `common`, `tools`, `bukkit`, `platforms:spigotmc`, `platforms:engine`) in a JUnit `@TempDir` and run it with `GradleRunner`.
+- **Tests assert on a probe, not on compiled output.** A `gradle.projectsEvaluated` probe prints one `PROBE` line per subproject, so no Java 25 toolchain is needed.
+- **Tests that apply Shadow pin the toolchain to the running JVM**, because Shadow resolves a module's Java compiler while it is configured. Only the default-value test leaves it at 25.
+- **Failure cases use `buildAndFail()`** and assert on the error text.
+- `./gradlew build` runs them, because `check` depends on `functionalTest` (see [[plugin-build#^build-commands]]).
+
+^test-rules
+
+## Related
+
+- [[add-functional-test|Add a Functional Test]]: the procedure for a new case.
