@@ -6,7 +6,7 @@ tags:
   - area/agent-docs
 date: 2026-12-04
 related:
-  - "[[maintain-agent-docs]]"
+  - "[Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md)"
 ---
 
 # 2026-12-04 Update Agent Docs
@@ -31,7 +31,7 @@ Rebuilt `AGENTS.md` and `.agents/` into domain folders, skills, state, decisions
 ## Agent Docs Updated
 
 - [[project-status]]: Last Change link.
-- [[maintain-agent-docs]]: folder map and procedure.
+- [Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md): folder map and procedure.
 
 ## Follow-ups
 

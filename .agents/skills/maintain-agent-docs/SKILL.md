@@ -1,13 +1,10 @@
 ---
-name: Maintain Agent Docs
+name: maintain-agent-docs
 description: How the agent docs of MCEngine/gradle-plugin are organized and how to keep them current after every task.
-tags:
-  - agents/skill
-  - area/agent-docs
-related:
-  - "[[project-status]]"
-  - "[[history-index]]"
-updated: 2026-12-04
+metadata:
+  tags: agents/skill area/agent-docs
+  related: "project-status history-index"
+  updated: "2026-12-14"
 ---
 
 # Maintain Agent Docs

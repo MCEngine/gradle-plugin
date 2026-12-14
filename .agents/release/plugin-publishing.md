@@ -5,7 +5,7 @@ tags:
   - agents/domain
   - area/release
 related:
-  - "[[release-a-version]]"
+  - "[Release a Version](../skills/release-a-version/SKILL.md)"
   - "[[plugin-build]]"
 source-paths:
   - build.gradle
@@ -26,7 +26,7 @@ How a consumer's modules are published, and this plugin's own coordinates, are i
 
 ## Release Flow
 
-`.github/workflows/publish.yml` and `release.yml` are thin callers of the shared `MCEngine/actions` workflows at `@master`. A `release/{version}` pull request that sets `project-version` merges into `master`. Publish then builds, publishes and tags `v{version}`, and Release attaches the jar to the GitHub release with `wiki/logs/{Major}/{Minor}/{Patch}/CHANGELOG.md` as the notes. `workflow_dispatch` on `master` retries Publish; Release's `tag` input releases an earlier tag. The procedure is [[release-a-version]].
+`.github/workflows/publish.yml` and `release.yml` are thin callers of the shared `MCEngine/actions` workflows at `@master`. A `release/{version}` pull request that sets `project-version` merges into `master`. Publish then builds, publishes and tags `v{version}`, and Release attaches the jar to the GitHub release with `wiki/logs/{Major}/{Minor}/{Patch}/CHANGELOG.md` as the notes. `workflow_dispatch` on `master` retries Publish; Release's `tag` input releases an earlier tag. The procedure is [Release a Version](../skills/release-a-version/SKILL.md).
 
 ## Rules and Invariants
 

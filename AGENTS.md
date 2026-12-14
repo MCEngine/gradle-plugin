@@ -49,11 +49,11 @@ updated: 2026-12-04
 
 ## Skills
 
-- [Add an Extension Property](.agents/skills/extension/add-extension-property.md): a new `mcengineBuild { }` setting
-- [Add a Subproject Convention](.agents/skills/conventions/add-subproject-convention.md): a new convention applied to modules
-- [Add a Functional Test](.agents/skills/testing/add-functional-test.md): cover a behavior with TestKit
-- [Release a Version](.agents/skills/release/release-a-version.md): a `release/{version}` pull request
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): keep these docs current
+- [Add an Extension Property](.agents/skills/add-extension-property/SKILL.md): a new `mcengineBuild { }` setting
+- [Add a Subproject Convention](.agents/skills/add-subproject-convention/SKILL.md): a new convention applied to modules
+- [Add a Functional Test](.agents/skills/add-functional-test/SKILL.md): cover a behavior with TestKit
+- [Release a Version](.agents/skills/release-a-version/SKILL.md): a `release/{version}` pull request
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
 
 ## State and History
 
@@ -67,4 +67,4 @@ updated: 2026-12-04
 
 - Before starting a task, read Project Status and Open Work.
 - Do not change `project-version` outside a release.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).

@@ -1,12 +1,10 @@
 ---
-name: Add a Functional Test
+name: add-functional-test
 description: Steps for adding a TestKit test that builds the sample plugin with the convention plugin and asserts on what each module received.
-tags:
-  - agents/skill
-  - area/testing
-related:
-  - "[[functional-tests]]"
-updated: 2026-12-04
+metadata:
+  tags: agents/skill area/testing
+  related: "functional-tests"
+  updated: "2026-12-14"
 ---
 
 # Add a Functional Test
