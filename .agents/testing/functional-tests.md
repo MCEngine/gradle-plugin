@@ -5,7 +5,7 @@ tags:
   - agents/domain
   - area/testing
 related:
-  - "[[add-functional-test]]"
+  - "[Add a Functional Test](../skills/add-functional-test/SKILL.md)"
   - "[[plugin-design]]"
 source-paths:
   - src/functionalTest/
@@ -29,4 +29,4 @@ The only test suite is `src/functionalTest/groovy/io/github/mcengine/gradleplugi
 
 ## Related
 
-- [[add-functional-test|Add a Functional Test]]: the procedure for a new case.
+- [Add a Functional Test](../skills/add-functional-test/SKILL.md): the procedure for a new case.

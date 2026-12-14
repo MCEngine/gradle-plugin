@@ -23,7 +23,7 @@ A single-project Gradle build (`rootProject.name` is `gradle-plugin` in `setting
 
 - Coordinates: group `io.github.mcengine` (`project-group`), artifact `gradle-plugin`.
 - Plugin id `io.github.mcengine.build-logic`, implementation class `io.github.mcengine.gradleplugin.MCEngineBuildPlugin`, declared in `gradlePlugin { }` in `build.gradle`.
-- **Version carrier:** `project-version` in `gradle.properties`. Do not change it outside a release, see [[release-a-version]]. ^version-carrier
+- **Version carrier:** `project-version` in `gradle.properties`. Do not change it outside a release, see [Release a Version](../skills/release-a-version/SKILL.md). ^version-carrier
 
 ## Structure
 
