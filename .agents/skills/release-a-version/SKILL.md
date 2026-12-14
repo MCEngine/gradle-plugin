@@ -1,13 +1,10 @@
 ---
-name: Release a Version
+name: release-a-version
 description: Steps for releasing a new version of the plugin through a release/{version} pull request. Use when the owner asks for a release.
-tags:
-  - agents/skill
-  - area/release
-related:
-  - "[[plugin-publishing]]"
-  - "[[plugin-build]]"
-updated: 2026-12-04
+metadata:
+  tags: agents/skill area/release
+  related: "plugin-publishing plugin-build"
+  updated: "2026-12-14"
 ---
 
 # Release a Version
