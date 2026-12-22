@@ -9,7 +9,7 @@ date: 2026-12-22
 
 # 2026-12-22 Server Plugin Conventions
 
-**Status:** in progress
+**Status:** released in 0.3.0
 
 ## Goal
 
@@ -30,3 +30,7 @@ Every plugin module repeats the same server API, JUnit, sibling module and Shado
 - Shadow is 9.6.1. A build that named 9.6.1 itself, beside this plugin, no longer needs to.
 - `pluginName` turns on `ServerPluginConvention`, `ServerRepositories`, `TestConvention` and `EngineJar`; `packageRepositories` adds registries. Decision: [[0007-server-plugin-conventions-by-name]].
 - Verified with 16 functional tests, and by building one consumer plugin from a local publication: its server jar holds the same `plugin.yml`, `config.yml` and classes as before, apart from the classes that build removed.
+
+## Task 2: release/0.3.0
+
+- `project-version` is 0.3.0, a MINOR release: new settings, and a build that uses none of them keeps its behavior apart from the Shadow version.
