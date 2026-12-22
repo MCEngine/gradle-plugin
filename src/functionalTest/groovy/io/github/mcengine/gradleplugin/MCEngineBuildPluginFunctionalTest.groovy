@@ -1,10 +1,8 @@
 package io.github.mcengine.gradleplugin
 
 import org.gradle.testkit.runner.BuildResult
-import org.gradle.testkit.runner.GradleRunner
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.io.TempDir
 
 import static org.junit.jupiter.api.Assertions.assertEquals
 import static org.junit.jupiter.api.Assertions.assertTrue
@@ -14,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue
  * platforms:{spigotmc,engine} — with the convention plugin applied, and reads
  * back what each subproject ended up with.
  */
-class MCEngineBuildPluginFunctionalTest {
+class MCEngineBuildPluginFunctionalTest extends SampleBuild {
 
     // Prints one line per subproject once every project is configured, so a
     // test can assert on the result without compiling anything (no Java 25
@@ -43,9 +41,6 @@ gradle.projectsEvaluated {
     }
 }
 '''
-
-    @TempDir
-    File projectDir
 
     @BeforeEach
     void writeSampleBuild() {
@@ -79,11 +74,6 @@ publishing {
         // plugin already put it on the build classpath.
         write('platforms/engine/build.gradle', "plugins { id 'com.gradleup.shadow' }\njar { enabled = false }\n")
     }
-
-    // Shadow resolves the module's Java compiler while it is configured, so a
-    // build that applies it needs the toolchain installed. Tests pin the
-    // toolchain to the JVM running them; only the defaults test leaves 25.
-    private static final int RUNNING_JAVA = Runtime.version().feature()
 
     @Test
     void shadowIsAppliedToTheEngineByDefault() {
@@ -265,31 +255,5 @@ mcengineBuild {
             java = "mcengineBuild { shadowModules = [] }\n"
         }
         write('build.gradle', plugins + java + body + PROBE)
-    }
-
-    private BuildResult run(String... arguments) {
-        runner(arguments).build()
-    }
-
-    private GradleRunner runner(String... arguments) {
-        GradleRunner.create()
-                .withProjectDir(projectDir)
-                .withPluginClasspath()
-                .withArguments((arguments as List<String>) + ['--stacktrace'])
-                .forwardOutput()
-    }
-
-    private static Map<String, String> probe(BuildResult result) {
-        Map<String, String> lines = [:]
-        result.output.readLines().findAll { it.startsWith('PROBE ') }.each { String line ->
-            lines[line.split(' ')[1]] = line + ' '
-        }
-        lines
-    }
-
-    private void write(String path, String content) {
-        File file = new File(projectDir, path)
-        file.parentFile.mkdirs()
-        file.text = content
     }
 }

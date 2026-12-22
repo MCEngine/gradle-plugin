@@ -3,13 +3,13 @@ name: Project Status
 description: Current state of MCEngine/gradle-plugin, including implemented capabilities, build and test health, and versions.
 tags:
   - agents/state
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 # Project Status
 
 > [!abstract] Snapshot
-> Version 0.2.0 of the `io.github.mcengine.build-logic` convention plugin is released. Its design and tests are documented in `.agents/`. The Plugin Portal resubmission is pending, see [[open-work]].
+> Version 0.2.0 of the `io.github.mcengine.build-logic` convention plugin is released on GitHub Packages and the Gradle Plugin Portal. 0.3.0 is in progress, see [[open-work]].
 
 ## Implemented Capabilities
 
@@ -35,4 +35,4 @@ updated: 2026-12-04
 
 ## Last Change
 
-- [[2026-12-04-update-agent-docs|2026-12-04 Update Agent Docs]]
+- [[2026-12-22-server-plugin-conventions|2026-12-22 Server Plugin Conventions]]

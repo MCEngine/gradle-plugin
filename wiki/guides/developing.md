@@ -22,7 +22,7 @@ them; only the test that checks the default leaves it at 25.
 | Path | Holds |
 |---|---|
 | `build.gradle` | The plugin build: `java-gradle-plugin`, Groovy, Java 17 bytecode, Shadow 9.4.1 as a dependency, publishing. |
-| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin` and `MCEngineBuildExtension`. |
+| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin`, which decides what each module gets, `MCEngineBuildExtension`, and one class per convention. |
 | `src/functionalTest/groovy/` | The TestKit tests. |
 | `gradle.properties` | `project-group`, `git-org-name`, `git-repository`, `project-version`. |
 

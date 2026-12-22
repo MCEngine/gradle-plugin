@@ -23,7 +23,7 @@ updated: 2026-12-04
 
 | Path | Purpose |
 |------|---------|
-| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin` and the `mcengineBuild { }` extension. |
+| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin`, the `mcengineBuild { }` extension and one class per convention. |
 | `src/functionalTest/` | TestKit tests against a sample plugin layout. |
 | `build.gradle`, `settings.gradle`, `gradle.properties` | The plugin build, its publishing and `project-version`. |
 | `.github/workflows/` | `publish.yml` and `release.yml`, callers of the shared workflows. |

@@ -9,26 +9,30 @@ related:
   - "[[0002-configure-subprojects-in-before-evaluate]]"
 source-paths:
   - src/main/groovy/io/github/mcengine/gradleplugin/
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 # Plugin Design
 
-`MCEngineBuildPlugin` and the `mcengineBuild { }` extension (`MCEngineBuildExtension`) in `src/main/groovy/io/github/mcengine/gradleplugin/` are the whole plugin. What the plugin configures, for a maintainer, is in `wiki/information/conventions.md`, and every `mcengineBuild { }` property is in `wiki/information/extension.md`. This file holds the rules behind them.
+The plugin is the classes in `src/main/groovy/io/github/mcengine/gradleplugin/`, one responsibility each. What the plugin configures, for a maintainer, is in `wiki/information/conventions.md`, and every `mcengineBuild { }` property is in `wiki/information/extension.md`. This file holds the rules behind them.
 
 ## Structure
 
 | Path | Role |
 |------|------|
-| `src/main/groovy/io/github/mcengine/gradleplugin/MCEngineBuildPlugin.groovy` | Plugin entry: `apply`, `createExtension`, `applyIdentity`, `configureSubproject` and the publishing and Shadow helpers. |
-| `src/main/groovy/io/github/mcengine/gradleplugin/MCEngineBuildExtension.groovy` | The `mcengineBuild { }` extension: abstract `Property` and `ListProperty` getters with a Javadoc line per default. |
+| `MCEngineBuildPlugin.groovy` | Plugin entry. Decides which convention each module gets (`configureSubproject`), and sets the identity of every project (`applyIdentity`). |
+| `MCEngineBuildExtension.groovy` | The `mcengineBuild { }` extension: abstract `Property` and `ListProperty` getters with a Javadoc line per default. |
+| `ExtensionDefaults.groovy` | Creates the extension, sets every default and finalizes the values on read. |
+| `JavaConvention.groovy` | The `java` plugin, the toolchain and UTF-8 on one module. |
+| `PublishingConvention.groovy` | `maven-publish`, the artifactId, the POM and the default publication of one module. |
+| `GitHubPackages.groovy` | Declares one GitHub Packages repository with the credentials of the environment. |
 
 ## Rules and Invariants
 
 - **Root project only.** `apply` throws a `GradleException` when applied to a subproject.
 - **Subprojects are configured in `beforeEvaluate`.** The root script has finished, so its `mcengineBuild { }` values are known, and the module's own `publishing { }` already sees `maven-publish`. Do not move this to `afterEvaluate` or to plugin apply time. See [[0002-configure-subprojects-in-before-evaluate]].
 - **Subprojects with no build file stay bare**, so intermediate folders such as `platforms` get no `java` plugin.
-- **Extension values are read once.** Every property is in the `values` list of `createExtension` and uses `finalizeValueOnRead()`, so the first configured subproject fixes them for all.
+- **Extension values are read once.** Every property is in the `values` list of `ExtensionDefaults.create` and uses `finalizeValueOnRead()`, so the first configured subproject fixes them for all.
 - **Module lists are set, not conventions.** `publishedModules` (default `api`, `common`, `bukkit`) and `shadowModules` (default `engine`) start with `set(...)`, so `publishedModules.add('tools')` extends the default. See [[0005-module-lists-set-not-convention]].
 - **Modules match by name or by full path** (`engine` or `:platforms:engine`).
 - **The artifactId is `${rootProject.name}-${project.name}`**, so two plugins in one group do not both publish `api`. See [[0004-repository-qualified-artifact-ids]].

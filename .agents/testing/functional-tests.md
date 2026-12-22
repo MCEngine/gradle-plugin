@@ -9,12 +9,12 @@ related:
   - "[[plugin-design]]"
 source-paths:
   - src/functionalTest/
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 # Functional Tests
 
-The only test suite is `src/functionalTest/groovy/io/github/mcengine/gradleplugin/MCEngineBuildPluginFunctionalTest.groovy` (JUnit Jupiter 6.1.0 with Gradle TestKit), run by the `functionalTest` task.
+The tests are in `src/functionalTest/groovy/io/github/mcengine/gradleplugin/` (JUnit Jupiter 6.1.0 with Gradle TestKit), run by the `functionalTest` task. `MCEngineBuildPluginFunctionalTest.groovy` holds the cases, and its base class `SampleBuild.groovy` writes and runs the sample builds.
 
 ## Rules and Invariants
 
