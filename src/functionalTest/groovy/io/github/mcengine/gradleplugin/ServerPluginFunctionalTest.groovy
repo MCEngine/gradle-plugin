@@ -1,0 +1,152 @@
+package io.github.mcengine.gradleplugin
+
+import java.util.jar.JarFile
+import org.gradle.testkit.runner.BuildResult
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+
+import static org.junit.jupiter.api.Assertions.assertEquals
+import static org.junit.jupiter.api.Assertions.assertFalse
+import static org.junit.jupiter.api.Assertions.assertTrue
+
+/**
+ * Runs real builds of a server plugin, a build that sets {@code pluginName}, and reads back the
+ * dependencies of each module and the server jar. Nothing here resolves a server API, so the tests
+ * need neither a network nor a Java 25 toolchain.
+ */
+class ServerPluginFunctionalTest extends SampleBuild {
+
+    private static final String PROBE = '''
+gradle.projectsEvaluated {
+    subprojects.each { p ->
+        def line = "PROBE ${p.path} java=${p.plugins.hasPlugin('java')}"
+        ['api', 'implementation', 'compileOnly', 'testImplementation', 'testRuntimeOnly'].each { name ->
+            def names = p.configurations.findByName(name)?.dependencies?.collect { it.name }?.sort() ?: []
+            line += " ${name}=${names.join(',')}"
+        }
+        line += " jar=${p.extensions.findByName('base')?.archivesName?.get()}"
+        line += " repos=${p.repositories.collect { it.name }.join(',')}"
+        println line
+    }
+}
+'''
+
+    @BeforeEach
+    void writeServerPlugin() {
+        write('settings.gradle', '''
+rootProject.name = 'mclog'
+include 'api', 'common', 'tools', 'bukkit', 'platforms:engine'
+''')
+        write('gradle.properties', '''
+project-group=io.github.mcvassago
+git-org-name=MCVassago
+git-repository=mclog
+project-version=0.6.0
+''')
+        write('api/src/main/java/sample/Api.java', 'package sample; public interface Api { }')
+        write('common/src/main/resources/common.txt', 'common')
+        write('common/build.gradle', "dependencies { api project(':api') }\n")
+        write('tools/src/main/resources/tools.txt', 'tools')
+        write('bukkit/src/main/resources/bukkit.txt', 'bukkit')
+        write('platforms/engine/src/main/resources/plugin.yml',
+                'name: ${name}\nversion: ${version}\nmain: ${group}.Main\n')
+        writeRoot('')
+    }
+
+    @Test
+    void eachModuleGetsItsDependencies() {
+        Map<String, String> probe = probe(run('help'))
+
+        assertContains(probe[':bukkit'], ' api=api,common implementation= compileOnly=spigot-api,tools ')
+        assertContains(probe[':platforms:engine'],
+                ' api= implementation=api,bukkit,common,tools compileOnly=folia-api ')
+        ['api', 'common', 'tools', 'bukkit', 'platforms:engine'].each { String module ->
+            assertContains(probe[":${module}"], ' testImplementation=junit-jupiter testRuntimeOnly=junit-platform-launcher ')
+            assertContains(probe[":${module}"], ' repos=MavenRepo,SpigotMC,PaperMC')
+        }
+        assertContains(probe[':api'], ' jar=mclog-api ')
+        assertContains(probe[':platforms:engine'], ' jar=MCLog ')
+        assertContains(probe[':platforms'], 'java=false')
+    }
+
+    @Test
+    void aLayoutWithoutToolsStillBuilds() {
+        write('settings.gradle', '''
+rootProject.name = 'mclog'
+include 'api', 'common', 'bukkit', 'platforms:engine'
+''')
+
+        Map<String, String> probe = probe(run('help'))
+
+        assertContains(probe[':bukkit'], ' api=api,common implementation= compileOnly=spigot-api ')
+        assertContains(probe[':platforms:engine'], ' implementation=api,bukkit,common ')
+    }
+
+    @Test
+    void packageRepositoriesAddOneRegistryEach() {
+        writeRoot('''
+mcengineBuild { packageRepositories = ['MCEngine/plugin-libs'] }
+''', '''
+gradle.projectsEvaluated {
+    def repository = project(':api').repositories.getByName('GitHubPackages-plugin-libs')
+    println "URL ${repository.url}"
+}
+''')
+
+        BuildResult result = run('help')
+
+        assertContains(result.output, 'URL https://maven.pkg.github.com/MCEngine/plugin-libs')
+    }
+
+    @Test
+    void failsOnAPackageRepositoryWithoutAnOwner() {
+        writeRoot("mcengineBuild { packageRepositories = ['plugin-libs'] }\n")
+
+        assertContains(runner('help').buildAndFail().output, "needs 'owner/repository', not 'plugin-libs'")
+    }
+
+    @Test
+    void theEngineJarBundlesEveryModuleAndTheExpandedDescriptor() {
+        // An empty server API from a local repository: the real ones need Java 25 and a network.
+        write('repo/sample/server-api/1/server-api-1.pom', '''
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>sample</groupId><artifactId>server-api</artifactId><version>1</version><packaging>pom</packaging>
+</project>'''.trim())
+        writeRoot('''
+mcengineBuild {
+    bukkitApi = 'sample:server-api:1'
+    engineApi = 'sample:server-api:1'
+}
+subprojects { repositories { maven { url = rootProject.file('repo'); content { includeGroup 'sample' } } } }
+''')
+
+        BuildResult result = run('--configuration-cache', 'assemble')
+
+        assertContains(result.output, 'BUILD SUCCESSFUL')
+        File libs = new File(projectDir, 'platforms/engine/build/libs')
+        assertEquals(['MCLog-0.6.0.jar'], libs.list() as List<String>)
+        new JarFile(new File(libs, 'MCLog-0.6.0.jar')).withCloseable { JarFile jar ->
+            ['sample/Api.class', 'common.txt', 'tools.txt', 'bukkit.txt'].each { String entry ->
+                assertTrue(jar.getEntry(entry) != null, entry)
+            }
+            assertEquals('name: MCLog\nversion: 0.6.0\nmain: io.github.mcvassago.Main\n',
+                    jar.getInputStream(jar.getEntry('plugin.yml')).text)
+        }
+        assertFalse(new File(projectDir, 'platforms/build').exists())
+    }
+
+    private void writeRoot(String body, String probe = PROBE) {
+        write('build.gradle', """
+plugins { id 'io.github.mcengine.build-logic' }
+mcengineBuild {
+    pluginName = 'MCLog'
+    javaVersion = ${RUNNING_JAVA}
+}
+""" + body + probe)
+    }
+
+    private static void assertContains(String actual, String expected) {
+        assertTrue(actual.contains(expected), actual)
+    }
+}

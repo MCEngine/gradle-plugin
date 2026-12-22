@@ -34,4 +34,4 @@ the module declares itself, so a module's own `pom { name = … }` is kept.
 
 The marker is what `plugins { id 'io.github.mcengine.build-logic' version '…' }`
 resolves; it depends on the jar, which depends on
-`com.gradleup.shadow:shadow-gradle-plugin:9.4.1`.
+`com.gradleup.shadow:shadow-gradle-plugin:9.6.1`.

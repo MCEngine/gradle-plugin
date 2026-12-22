@@ -37,7 +37,7 @@ dependencies {
     // An `implementation` dependency of a Gradle plugin lands on the consumer's
     // build classpath, so every subproject can apply `com.gradleup.shadow`
     // without naming a version — this is the version the family builds with.
-    implementation 'com.gradleup.shadow:shadow-gradle-plugin:9.4.1'
+    implementation 'com.gradleup.shadow:shadow-gradle-plugin:9.6.1'
 }
 
 // Functional tests run real builds of a sample plugin layout through TestKit.

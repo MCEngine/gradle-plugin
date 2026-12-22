@@ -14,10 +14,11 @@ It then configures the root and every subproject.
 The root project also gets a `clean` task that deletes its `build/` folder, unless the
 root build declares one itself.
 
-## Every subproject with a build file
+## Every module
 
 A subproject without a `build.gradle` (an intermediate folder such as `platforms`) is
-left bare. The others get:
+left bare, unless [`pluginName`](extension.md) is set and it has a `src` folder. The
+others get:
 
 * the `java` plugin;
 * the Java toolchain, 25 unless [`javaVersion`](extension.md) says otherwise;
@@ -33,9 +34,34 @@ A subproject whose name or path is in [`publishedModules`](extension.md) (defaul
 ## Shaded modules
 
 A subproject whose name or path is in [`shadowModules`](extension.md) (default `engine`)
-gets `com.gradleup.shadow` applied. Shadow 9.4.1 is a dependency of the plugin, so it is
+gets `com.gradleup.shadow` applied. Shadow 9.6.1 is a dependency of the plugin, so it is
 on the build classpath for every module; any other module can apply it with
 `id 'com.gradleup.shadow'` and no version.
+
+## Server plugins
+
+Setting [`pluginName`](extension.md) says the build is one server plugin, and adds what
+every module of one needs. Without it, nothing in this section applies.
+
+| Module | Gets |
+|---|---|
+| Every module | `java-library`; the SpigotMC and PaperMC repositories; JUnit Jupiter with `useJUnitPlatform()`; its `compileOnly` dependencies on the test classpath; the jar name `{root project}-{module}` |
+| `bukkit` | [`bukkitApi`](extension.md) as `compileOnly`; the `api` and `common` modules as `api`; the `tools` module as `compileOnly` |
+| Shaded modules (`engine`) | [`engineApi`](extension.md) as `compileOnly`; the `api`, `common`, `tools` and `bukkit` modules, bundled; the jar name `{pluginName}-{version}.jar` |
+
+A module that does not exist is skipped. In `engine`'s `plugin.yml`, `${name}`,
+`${version}` and `${group}` are replaced by the plugin name, `project-version` and
+`project-group`, so a literal `$` in that file has to be written `\$`.
+
+How `common` and `tools` depend on the other modules differs between plugins, so they
+declare it themselves. A module with nothing of its own to declare needs no
+`build.gradle`.
+
+## Libraries from other repositories
+
+Each `owner/repository` in [`packageRepositories`](extension.md) adds that repository's
+GitHub Packages registry to every module. It is asked only for the group
+`io.github.{owner}`, in lower case, and it needs `GITHUB_ACTOR` and `GITHUB_TOKEN`.
 
 ## When it happens
 

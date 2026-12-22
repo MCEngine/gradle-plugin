@@ -17,13 +17,13 @@ updated: 2026-12-04
 
 - Groovy plugin with `@CompileStatic`, Java 17 bytecode, from `build.gradle`.
 - Gradle wrapper 9.5.0, `java-gradle-plugin`, `maven-publish`, `com.gradle.plugin-publish` 2.2.1.
-- `com.gradleup.shadow:shadow-gradle-plugin:9.4.1` on the plugin classpath; Gradle TestKit with JUnit Jupiter for tests.
+- `com.gradleup.shadow:shadow-gradle-plugin:9.6.1` on the plugin classpath; Gradle TestKit with JUnit Jupiter for tests.
 
 ## Repository Map
 
 | Path | Purpose |
 |------|---------|
-| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin` and the `mcengineBuild { }` extension. |
+| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin`, the `mcengineBuild { }` extension and one class per convention. |
 | `src/functionalTest/` | TestKit tests against a sample plugin layout. |
 | `build.gradle`, `settings.gradle`, `gradle.properties` | The plugin build, its publishing and `project-version`. |
 | `.github/workflows/` | `publish.yml` and `release.yml`, callers of the shared workflows. |

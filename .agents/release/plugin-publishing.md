@@ -11,7 +11,7 @@ source-paths:
   - build.gradle
   - .github/workflows/publish.yml
   - .github/workflows/release.yml
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 # Plugin Publishing
@@ -31,7 +31,7 @@ How a consumer's modules are published, and this plugin's own coordinates, are i
 ## Rules and Invariants
 
 - **The plugin id `io.github.mcengine.build-logic` and the coordinates `io.github.mcengine:gradle-plugin` are public.** Every consumer build names them.
-- **The Shadow version on the classpath is the family's Shadow version** (`9.4.1` in `build.gradle`). Changing it changes every consumer's shaded jar on their next plugin upgrade.
+- **The Shadow version on the classpath is the family's Shadow version** (`9.6.1` in `build.gradle`). Changing it changes every consumer's shaded jar on their next plugin upgrade.
 - **Keep the `gradlePlugin { }` display name, description and tags accurate**, since the Plugin Portal shows them. They describe what the plugin does for any multi-module Bukkit, Spigot, Paper or Folia build, not for one organization. See [[2026-12-03-plugin-portal-approval]].
 - **The portal `website` is the documentation site, `https://mcengine.github.io/mcengine/gradle-plugin/`**, which `README.md` also links. It is published from the `MCEngine/mcengine.github.io` repository, not from this one.
 - **No extension convention names a person or an organization.** See [[0006-no-personal-pom-defaults]].

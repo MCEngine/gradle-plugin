@@ -9,15 +9,18 @@ repositories:
 * the `java` plugin, a Java toolchain (25 by default) and UTF-8 on every module;
 * GitHub Packages publishing for the modules other plugins compile against, with
   repository-qualified artifactIds (`example-plugin-api`) so two plugins never collide;
-* Shadow 9.4.1 on the module that becomes the server jar.
+* Shadow 9.6.1 on the module that becomes the server jar;
+* with `pluginName` set, the rest of a server plugin build too: the Spigot and Folia
+  APIs, JUnit, the module dependencies, the expanded `plugin.yml` and the
+  `{pluginName}-{version}.jar`.
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.2.0'
+    id 'io.github.mcengine.build-logic' version '0.3.0'
 }
 
 mcengineBuild {
-    publishedModules.add('tools')
+    pluginName = 'ExamplePlugin'
 }
 ```
 

@@ -2,29 +2,14 @@
 
 How a plugin repository applies `io.github.mcengine.build-logic`. MCStory is the worked
 example; every MCEngine-family plugin has the same layout (`api`, `common`, `tools`,
-`bukkit`, `platforms/*`).
+`bukkit`, `platforms/engine`).
 
-## 1. Add the plugin repository to `settings.gradle`
+## 1. Clean `settings.gradle`
 
-From 0.2.0 the plugin is on the Gradle Plugin Portal, so `gradlePluginPortal()` is
-enough. It is also published to GitHub Packages, which needs a token even to read; name
-that repository in `pluginManagement` only to use a version the portal does not have:
+The plugin is on the Gradle Plugin Portal, which Gradle searches by default, so
+`settings.gradle` needs no `pluginManagement { }` block:
 
 ```groovy
-pluginManagement {
-    repositories {
-        gradlePluginPortal()
-        maven {
-            name = 'MCEngineGradlePlugin'
-            url = 'https://maven.pkg.github.com/MCEngine/gradle-plugin'
-            credentials {
-                username = System.getenv('GITHUB_ACTOR')
-                password = System.getenv('GITHUB_TOKEN')
-            }
-        }
-    }
-}
-
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
@@ -35,13 +20,8 @@ include 'api'
 include 'common'
 include 'tools'
 include 'bukkit'
-include 'platforms:foliamc'
-include 'platforms:papermc'
-include 'platforms:spigotmc'
 include 'platforms:engine'
 ```
-
-`pluginManagement { }` must be the first block in the file.
 
 ## 2. Replace the root `build.gradle`
 
@@ -49,17 +29,17 @@ The whole root build:
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.1.0'
+    id 'io.github.mcengine.build-logic' version '0.3.0'
 }
 
 mcengineBuild {
-    publishedModules.add('tools')
+    pluginName = 'MCStory'
 }
 ```
 
-`publishedModules` starts as `['api', 'common', 'bukkit']`. `add` extends it; `=`
-replaces it (`publishedModules = ['api', 'common', 'bukkit', 'tools']` is the same
-thing). Every other setting is in [the extension reference](../information/extension.md).
+`pluginName` names the server jar and turns on the
+[server plugin conventions](../information/conventions.md). Every other setting is in
+[the extension reference](../information/extension.md).
 
 ## 3. Keep `gradle.properties`
 
@@ -72,23 +52,28 @@ git-repository=mcstory
 project-version=0.2.1
 ```
 
-## 4. Drop the Shadow version from module builds
+## 4. Keep only what is a module's own
 
-The plugin puts Shadow 9.4.1 on the build classpath, and Gradle refuses a version for a
-plugin that is already there (*"the plugin is already on the classpath with an unknown
-version"*). In `platforms/engine` and every platform module that shades:
+Each module's `build.gradle` lists the dependencies nobody else has. `api` and
+`platforms/engine` usually need no file at all. `common`, for example:
 
 ```groovy
-plugins {
-    id 'com.gradleup.shadow'
+dependencies {
+    api project(':api')
+    compileOnly 'com.google.code.gson:gson:2.14.0'
 }
 ```
 
-## 5. Give the token access
+A module that applies Shadow itself names no version, because the plugin already puts
+9.6.1 on the build classpath.
+
+## 5. Give the token access, when needed
+
+Building needs a token only when `packageRepositories` is set, and publishing always
+needs one.
 
 * **CI.** The shared `MCEngine/actions` Publish and Release workflows set
-  `GITHUB_ACTOR` and `GITHUB_TOKEN` for every step. `MCEngine/gradle-plugin` is
-  public, so any repository's workflow token can read the plugin package.
+  `GITHUB_ACTOR` and `GITHUB_TOKEN` for every step.
 * **Local builds.** Use a personal token with `read:packages`. In Windows
   PowerShell 5:
 

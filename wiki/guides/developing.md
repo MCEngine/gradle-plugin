@@ -11,7 +11,8 @@ Building, testing and releasing `MCEngine/gradle-plugin` itself.
 `build` compiles the Groovy sources in `src/main/groovy` and runs the TestKit
 functional tests in `src/functionalTest`. Each test writes an MCStory-shaped sample
 build (`api`, `common`, `tools`, `bukkit`, `platforms:spigotmc`, `platforms:engine`) to a
-temporary folder, applies the plugin, and reads back what each module ended up with.
+temporary folder, applies the plugin, and reads back what each module ended up with. A
+second suite does the same with `pluginName` set, and opens the server jar it builds.
 
 The tests run on any JDK Gradle 9 supports. Shadow resolves a module's Java compiler
 while it is configured, so tests that apply Shadow pin the toolchain to the JVM running
@@ -21,8 +22,8 @@ them; only the test that checks the default leaves it at 25.
 
 | Path | Holds |
 |---|---|
-| `build.gradle` | The plugin build: `java-gradle-plugin`, Groovy, Java 17 bytecode, Shadow 9.4.1 as a dependency, publishing. |
-| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin` and `MCEngineBuildExtension`. |
+| `build.gradle` | The plugin build: `java-gradle-plugin`, Groovy, Java 17 bytecode, Shadow 9.6.1 as a dependency, publishing. |
+| `src/main/groovy/io/github/mcengine/gradleplugin/` | `MCEngineBuildPlugin`, which decides what each module gets, `MCEngineBuildExtension`, and one class per convention. |
 | `src/functionalTest/groovy/` | The TestKit tests. |
 | `gradle.properties` | `project-group`, `git-org-name`, `git-repository`, `project-version`. |
 
