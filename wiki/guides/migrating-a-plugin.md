@@ -13,22 +13,27 @@ POM; and a root `clean` task.
 
 ## Steps
 
-1. Add the plugin repository to `settings.gradle` —
+1. Remove `pluginManagement { }` from `settings.gradle`, as in
    [Applying the plugin](applying-the-plugin.md), step 1.
 2. Replace the root `build.gradle` with the `plugins { }` block and an
-   `mcengineBuild { }` block for anything that differs from the defaults:
+   `mcengineBuild { }` block that sets `pluginName` and anything that differs from the
+   defaults:
 
-   | The old root build… | Becomes |
+   | The old build… | Becomes |
    |---|---|
-   | publishes `api`, `common`, `bukkit` | nothing — the default |
-   | also publishes `tools` (MCAgents, MCStory) | `publishedModules.add('tools')` |
-   | has a POM `url` other than the GitHub repository (MCIdentity's website) | `pomUrl = 'https://mcoriax.github.io/website'` |
+   | publishes `api`, `common`, `bukkit` | nothing, the default |
+   | also publishes `tools` | `publishedModules.add('tools')` |
+   | compiles `bukkit` against the Paper API | `bukkitApi = 'io.papermc.paper:paper-api:…'` |
+   | declares the GitHub Packages registry of another plugin | `packageRepositories = ['MCOriax/mcidentity']` |
 
-3. Remove the version from every `id 'com.gradleup.shadow'` in the module builds.
-4. Leave the module builds otherwise as they are. A module's own
-   `publishing { publications { mavenJava(MavenPublication) { … } } }` keeps working,
-   because `maven-publish` is applied before the module's build file runs.
-5. Leave `gradle.properties` and the workflows as they are.
+3. Remove from every module build what the [conventions](../information/conventions.md)
+   already do: `plugins { }`, `repositories { }`, `publishing { }`, `base { }`,
+   `test { }`, the server API, JUnit, and in `engine` the `jar`, `shadowJar`,
+   `processResources` and export blocks. Delete a build file that ends up empty.
+4. Leave `gradle.properties` and the workflows as they are.
+
+A build that sets no `pluginName` keeps working with its module builds unchanged, except
+that a `version` on `id 'com.gradleup.shadow'` has to go.
 
 ## Check the result
 
@@ -38,11 +43,10 @@ POM; and a root `clean` task.
 
 The build passes, the engine jar is in `platforms\engine\build\libs\`, and
 `~\.m2\repository\{group path}\` holds one folder per published module. For MCStory:
-`mcstory-api`, `mcstory-common`, `mcstory-bukkit` and `mcstory-tools`, each POM with
+`mcstory-api`, `mcstory-common` and `mcstory-bukkit`, each POM with
 `<url>https://github.com/MCIpos/mcstory</url>`.
 
-To try an unreleased change to the plugin, replace the GitHub Packages repository in
-`settings.gradle` with a local clone and drop the version from the root `plugins { }`
+To try an unreleased change to the plugin, point `settings.gradle` at a local clone and drop the version from the root `plugins { }`
 block:
 
 ```groovy
@@ -55,7 +59,7 @@ pluginManagement {
 
 | Message | Cause |
 |---|---|
-| `Plugin [id: 'io.github.mcengine.build-logic', version: '0.1.0'] was not found` | `settings.gradle` has no plugin repository, or the token cannot read the package. |
+| `Plugin [id: 'io.github.mcengine.build-logic', version: '…'] was not found` | `settings.gradle` has a `pluginManagement` block without `gradlePluginPortal()`, or the version is not on the portal yet. |
 | `the plugin is already on the classpath with an unknown version` | A module still names a version for `com.gradleup.shadow`. |
 | `Could not find method publishing()` in a module | The module is not in `publishedModules` but its build file declares a publication. Add it to the list. |
 | `publishes to GitHub Packages but has no git-org-name` | `gradle.properties` lacks `git-org-name` or `git-repository`. |

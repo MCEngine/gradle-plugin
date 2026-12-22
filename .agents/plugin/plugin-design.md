@@ -6,6 +6,7 @@ tags:
   - area/plugin
 related:
   - "[[functional-tests]]"
+  - "[[0007-server-plugin-conventions-by-name]]"
   - "[[0002-configure-subprojects-in-before-evaluate]]"
 source-paths:
   - src/main/groovy/io/github/mcengine/gradleplugin/
@@ -25,13 +26,19 @@ The plugin is the classes in `src/main/groovy/io/github/mcengine/gradleplugin/`,
 | `ExtensionDefaults.groovy` | Creates the extension, sets every default and finalizes the values on read. |
 | `JavaConvention.groovy` | The `java` plugin, the toolchain and UTF-8 on one module. |
 | `PublishingConvention.groovy` | `maven-publish`, the artifactId, the POM and the default publication of one module. |
+| `PackageRepositories.groovy` | The registries in `packageRepositories`, each limited to its owner's group. |
+| `ServerPluginConvention.groovy` | What a server plugin's module gets when `pluginName` is set, and the `bukkit` dependencies. |
+| `ServerRepositories.groovy` | The SpigotMC and PaperMC repositories. |
+| `TestConvention.groovy` | JUnit Jupiter, with `compileOnly` on the test classpath. |
+| `EngineJar.groovy` | The bundled modules, the shadow jar and the expanded `plugin.yml` of a shadow module. |
 | `GitHubPackages.groovy` | Declares one GitHub Packages repository with the credentials of the environment. |
 
 ## Rules and Invariants
 
 - **Root project only.** `apply` throws a `GradleException` when applied to a subproject.
 - **Subprojects are configured in `beforeEvaluate`.** The root script has finished, so its `mcengineBuild { }` values are known, and the module's own `publishing { }` already sees `maven-publish`. Do not move this to `afterEvaluate` or to plugin apply time. See [[0002-configure-subprojects-in-before-evaluate]].
-- **Subprojects with no build file stay bare**, so intermediate folders such as `platforms` get no `java` plugin.
+- **Subprojects with no build file stay bare**, so intermediate folders such as `platforms` get no `java` plugin. With `pluginName` set, a subproject that has a `src` folder is a module even without a build file.
+- **Everything specific to a server plugin is behind `pluginName`.** A build that does not set it must get exactly the generic conventions. See [[0007-server-plugin-conventions-by-name]].
 - **Extension values are read once.** Every property is in the `values` list of `ExtensionDefaults.create` and uses `finalizeValueOnRead()`, so the first configured subproject fixes them for all.
 - **Module lists are set, not conventions.** `publishedModules` (default `api`, `common`, `bukkit`) and `shadowModules` (default `engine`) start with `set(...)`, so `publishedModules.add('tools')` extends the default. See [[0005-module-lists-set-not-convention]].
 - **Modules match by name or by full path** (`engine` or `:platforms:engine`).

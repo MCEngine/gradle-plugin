@@ -47,4 +47,25 @@ abstract class MCEngineBuildExtension {
 
     /** The POM developer URL; unset by default. */
     abstract Property<String> getDeveloperUrl()
+
+    /**
+     * Other repositories, as {@code owner/repository}, whose GitHub Packages libraries the modules
+     * use; empty by default. Each registry serves only the group {@code io.github.{owner}}.
+     */
+    abstract ListProperty<String> getPackageRepositories()
+
+    /**
+     * The plugin name, such as {@code MCLog}; unset by default. Setting it turns on the server plugin
+     * conventions: the server APIs, JUnit, module jar names and the server jar.
+     */
+    abstract Property<String> getPluginName()
+
+    /** The server API the {@code bukkit} module compiles against. Used when {@code pluginName} is set. */
+    abstract Property<String> getBukkitApi()
+
+    /** The server API the shadow modules compile against. Used when {@code pluginName} is set. */
+    abstract Property<String> getEngineApi()
+
+    /** The JUnit version of every module's tests. Used when {@code pluginName} is set. */
+    abstract Property<String> getJunitVersion()
 }

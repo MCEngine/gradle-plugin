@@ -16,6 +16,7 @@ updated: 2026-12-22
 - Identity, Java toolchain, UTF-8 and repositories on every module: complete, see [[plugin-design]]
 - GitHub Packages publishing of the listed modules with repository-qualified artifactIds: complete, see [[plugin-publishing]]
 - Shadow on the shadow modules: complete, see [[0003-shadow-on-plugin-classpath]]
+- Server plugin conventions behind `pluginName`, and `packageRepositories`: complete, not released, see [[plugin-design]]
 - TestKit functional tests: complete, see [[functional-tests]]
 - Publish and Release through the shared workflows: complete, see [[plugin-publishing]]
 
@@ -24,7 +25,7 @@ updated: 2026-12-22
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
 | Build and tests | `./gradlew build` | not run | 2026-12-04 |
-| Functional tests | `./gradlew functionalTest` | not run | 2026-12-04 |
+| Functional tests | `./gradlew functionalTest` | 16 passed | 2026-12-22 |
 
 ## Versions and Environment
 

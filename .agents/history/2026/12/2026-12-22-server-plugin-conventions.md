@@ -28,3 +28,5 @@ Every plugin module repeats the same server API, JUnit, sibling module and Shado
 
 - `MCEngineBuildPlugin` only decides which convention a module gets. `ExtensionDefaults`, `JavaConvention`, `PublishingConvention` and `GitHubPackages` do the work. The existing functional tests pass unchanged; their helpers moved to `SampleBuild`.
 - Shadow is 9.6.1. A build that named 9.6.1 itself, beside this plugin, no longer needs to.
+- `pluginName` turns on `ServerPluginConvention`, `ServerRepositories`, `TestConvention` and `EngineJar`; `packageRepositories` adds registries. Decision: [[0007-server-plugin-conventions-by-name]].
+- Verified with 16 functional tests, and by building one consumer plugin from a local publication: its server jar holds the same `plugin.yml`, `config.yml` and classes as before, apart from the classes that build removed.

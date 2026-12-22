@@ -3,7 +3,7 @@ name: Decisions Index
 description: Numbered index of the significant technical decisions recorded for this repository.
 tags:
   - agents/decision
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 # Decisions Index
@@ -14,3 +14,4 @@ updated: 2026-12-04
 - 0004 accepted: [[0004-repository-qualified-artifact-ids|Repository-Qualified Artifact Ids]]
 - 0005 accepted: [[0005-module-lists-set-not-convention|Module Lists Are Set, Not Conventions]]
 - 0006 accepted: [[0006-no-personal-pom-defaults|No Personal POM Defaults]]
+- 0007 accepted: [[0007-server-plugin-conventions-by-name|Server Plugin Conventions By Name]]

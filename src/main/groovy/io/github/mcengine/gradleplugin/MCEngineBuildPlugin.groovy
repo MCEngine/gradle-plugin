@@ -15,7 +15,9 @@ import org.gradle.api.tasks.Delete
  *   <li>{@link PublishingConvention} on each module in
  *       {@link MCEngineBuildExtension#getPublishedModules()};</li>
  *   <li>{@code com.gradleup.shadow} on each module in
- *       {@link MCEngineBuildExtension#getShadowModules()}.</li>
+ *       {@link MCEngineBuildExtension#getShadowModules()};</li>
+ *   <li>{@link ServerPluginConvention}, only when
+ *       {@link MCEngineBuildExtension#getPluginName()} is set.</li>
  * </ul>
  *
  * <p>A subproject is configured just before its own build file runs. By then the
@@ -72,18 +74,29 @@ class MCEngineBuildPlugin implements Plugin<Project> {
     }
 
     private static void configureSubproject(Project project, MCEngineBuildExtension extension) {
-        // Intermediate folders such as `platforms` have no build file and stay bare.
-        if (!project.buildFile.exists()) {
+        boolean serverPlugin = extension.pluginName.isPresent()
+        if (!isModule(project, serverPlugin)) {
             return
         }
 
+        boolean shadowed = matches(project, extension.shadowModules.get())
         JavaConvention.apply(project, extension)
+        PackageRepositories.apply(project, extension)
         if (matches(project, extension.publishedModules.get())) {
             PublishingConvention.apply(project, extension)
         }
-        if (matches(project, extension.shadowModules.get())) {
+        if (shadowed) {
             project.pluginManager.apply(SHADOW_PLUGIN_ID)
         }
+        if (serverPlugin) {
+            ServerPluginConvention.apply(project, extension, shadowed)
+        }
+    }
+
+    // Intermediate folders such as `platforms` have neither and stay bare. A
+    // server plugin's module needs no build file when it adds nothing.
+    private static boolean isModule(Project project, boolean serverPlugin) {
+        project.buildFile.exists() || (serverPlugin && project.file('src').directory)
     }
 
     private static boolean matches(Project project, List<String> modules) {
