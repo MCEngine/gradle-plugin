@@ -74,7 +74,7 @@ project-version=0.2.1
 
 ## 4. Drop the Shadow version from module builds
 
-The plugin puts Shadow 9.4.1 on the build classpath, and Gradle refuses a version for a
+The plugin puts Shadow 9.6.1 on the build classpath, and Gradle refuses a version for a
 plugin that is already there (*"the plugin is already on the classpath with an unknown
 version"*). In `platforms/engine` and every platform module that shades:
 

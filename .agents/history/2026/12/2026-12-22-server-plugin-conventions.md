@@ -27,3 +27,4 @@ Every plugin module repeats the same server API, JUnit, sibling module and Shado
 ## Task 1: feat/module-convention
 
 - `MCEngineBuildPlugin` only decides which convention a module gets. `ExtensionDefaults`, `JavaConvention`, `PublishingConvention` and `GitHubPackages` do the work. The existing functional tests pass unchanged; their helpers moved to `SampleBuild`.
+- Shadow is 9.6.1. A build that named 9.6.1 itself, beside this plugin, no longer needs to.

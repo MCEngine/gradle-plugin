@@ -9,7 +9,7 @@ repositories:
 * the `java` plugin, a Java toolchain (25 by default) and UTF-8 on every module;
 * GitHub Packages publishing for the modules other plugins compile against, with
   repository-qualified artifactIds (`example-plugin-api`) so two plugins never collide;
-* Shadow 9.4.1 on the module that becomes the server jar.
+* Shadow 9.6.1 on the module that becomes the server jar.
 
 ```groovy
 plugins {

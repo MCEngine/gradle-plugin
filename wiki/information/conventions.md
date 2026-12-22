@@ -33,7 +33,7 @@ A subproject whose name or path is in [`publishedModules`](extension.md) (defaul
 ## Shaded modules
 
 A subproject whose name or path is in [`shadowModules`](extension.md) (default `engine`)
-gets `com.gradleup.shadow` applied. Shadow 9.4.1 is a dependency of the plugin, so it is
+gets `com.gradleup.shadow` applied. Shadow 9.6.1 is a dependency of the plugin, so it is
 on the build classpath for every module; any other module can apply it with
 `id 'com.gradleup.shadow'` and no version.
 

@@ -24,7 +24,7 @@ POM; and a root `clean` task.
    | also publishes `tools` (MCAgents, MCStory) | `publishedModules.add('tools')` |
    | has a POM `url` other than the GitHub repository (MCIdentity's website) | `pomUrl = 'https://mcoriax.github.io/website'` |
 
-3. Remove `version '9.4.1'` from every `id 'com.gradleup.shadow'` in the module builds.
+3. Remove the version from every `id 'com.gradleup.shadow'` in the module builds.
 4. Leave the module builds otherwise as they are. A module's own
    `publishing { publications { mavenJava(MavenPublication) { … } } }` keeps working,
    because `maven-publish` is applied before the module's build file runs.
