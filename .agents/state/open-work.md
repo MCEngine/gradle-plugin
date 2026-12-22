@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 ## In Progress
 
-- [ ] Release 0.3.0 with the server plugin conventions: evidence: [[2026-12-22-server-plugin-conventions]]
+- None.
 
 ## Planned
 
