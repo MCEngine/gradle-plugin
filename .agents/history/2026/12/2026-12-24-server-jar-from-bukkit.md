@@ -22,3 +22,7 @@ Plugins whose `platforms/engine` holds only resources can move them to `bukkit` 
 
 - `EngineJar` became `EngineModule` (a module of its own), `BukkitModule` (the server jar from `bukkit`) and `ServerJar` (what both share). Decision: [[0008-server-jar-from-bukkit]].
 - Verified with 18 functional tests, and by building 19 plugins from a local publication with `platforms/engine` deleted: every server jar holds the same files, byte for byte, as the jar of the old layout.
+
+## Task 2: release/0.5.0
+
+- `project-version` is 0.5.0, with its change log. Work is in #24.
