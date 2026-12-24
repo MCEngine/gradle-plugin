@@ -14,7 +14,7 @@ updated: 2026-12-22
 
 # Functional Tests
 
-The tests are in `src/functionalTest/groovy/io/github/mcengine/gradleplugin/` (JUnit Jupiter 6.1.0 with Gradle TestKit), run by the `functionalTest` task. `MCEngineBuildPluginFunctionalTest.groovy` covers the generic conventions, `ServerPluginFunctionalTest.groovy` those behind `pluginName`, and their base class `SampleBuild.groovy` writes and runs the sample builds.
+The tests are in `src/functionalTest/groovy/io/github/mcengine/gradleplugin/` (JUnit Jupiter 6.1.3 with Gradle TestKit), run by the `functionalTest` task. `MCEngineBuildPluginFunctionalTest.groovy` covers the generic conventions, `ServerPluginFunctionalTest.groovy` those behind `pluginName`, and their base class `SampleBuild.groovy` writes and runs the sample builds.
 
 ## Rules and Invariants
 

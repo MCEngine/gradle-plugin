@@ -31,7 +31,7 @@ A single-project Gradle build (`rootProject.name` is `gradle-plugin` in `setting
 |------|------|
 | `build.gradle` | Plugins `java-gradle-plugin`, `groovy`, `maven-publish`, `com.gradle.plugin-publish` 2.2.1. Java 17 bytecode, Shadow as `implementation`, the `functionalTest` source set and task, `gradlePlugin { }`, and the `GitHubPackages` repository. |
 | `gradle.properties` | `project-group`, `git-org-name`, `git-repository`, `project-version`, and configuration cache, parallel and build cache on. |
-| `gradle/wrapper/gradle-wrapper.properties` | Gradle wrapper 9.5.0. |
+| `gradle/wrapper/gradle-wrapper.properties` | Gradle wrapper 9.9.4. |
 
 ## Commands
 

@@ -19,7 +19,7 @@ change them.
 | `pluginName` | `String` | unset; setting it turns on the [server plugin conventions](conventions.md) |
 | `bukkitApi` | `String` | `org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT` |
 | `engineApi` | `String` | `dev.folia:folia-api:26.3.build.31-stable` |
-| `junitVersion` | `String` | `6.1.2` |
+| `junitVersion` | `String` | `6.1.3` |
 
 `bukkitApi`, `engineApi` and `junitVersion` are read only when `pluginName` is set.
 

@@ -28,7 +28,7 @@ final class ExtensionDefaults {
         })
         extension.bukkitApi.convention('org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT')
         extension.engineApi.convention('dev.folia:folia-api:26.3.build.31-stable')
-        extension.junitVersion.convention('6.1.2')
+        extension.junitVersion.convention('6.1.3')
 
         // The first subproject reads these; a later change would leave the
         // modules configured before it disagreeing with the ones after.
