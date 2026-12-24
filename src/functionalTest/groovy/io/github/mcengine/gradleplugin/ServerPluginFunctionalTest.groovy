@@ -48,8 +48,7 @@ project-version=0.6.0
         write('common/build.gradle', "dependencies { api project(':api') }\n")
         write('tools/src/main/resources/tools.txt', 'tools')
         write('bukkit/src/main/resources/bukkit.txt', 'bukkit')
-        write('platforms/engine/src/main/resources/plugin.yml',
-                'name: ${name}\nversion: ${version}\nmain: ${group}.Main\n')
+        writeDescriptor('platforms/engine')
         writeRoot('')
     }
 
@@ -107,7 +106,84 @@ gradle.projectsEvaluated {
 
     @Test
     void theEngineJarBundlesEveryModuleAndTheExpandedDescriptor() {
-        // An empty server API from a local repository: the real ones need Java 25 and a network.
+        writeRootWithLocalServerApi('')
+
+        BuildResult result = run('--configuration-cache', 'assemble')
+
+        assertContains(result.output, 'BUILD SUCCESSFUL')
+        assertServerJar('platforms/engine/build/libs')
+        assertFalse(new File(projectDir, 'platforms/build').exists())
+        assertFalse(new File(projectDir, 'build/libs').exists())
+    }
+
+    @Test
+    void aBuildWithoutAnEngineModuleGetsTheServerJarFromBukkit() {
+        writeBukkitOnlyLayout()
+        writeRootWithLocalServerApi('')
+
+        BuildResult result = run('--configuration-cache', 'assemble')
+
+        assertContains(result.output, 'BUILD SUCCESSFUL')
+        assertServerJar('build/libs')
+    }
+
+    @Test
+    void theBukkitLibraryStaysThinWhenItAlsoBuildsTheServerJar() {
+        writeBukkitOnlyLayout()
+        writeRootWithLocalServerApi('''
+subprojects {
+    plugins.withId('maven-publish') {
+        publishing.repositories { maven { name = 'Probe'; url = rootProject.file('published') } }
+    }
+}
+''')
+
+        run(':bukkit:publishMavenJavaPublicationToProbeRepository')
+
+        File library = new File(projectDir, 'published/io/github/mcvassago/mclog-bukkit/0.6.0')
+        assertEquals(['mclog-bukkit-0.6.0.jar'], library.list().findAll { it.endsWith('.jar') })
+        new JarFile(new File(library, 'mclog-bukkit-0.6.0.jar')).withCloseable { JarFile jar ->
+            assertTrue(jar.getEntry('bukkit.txt') != null)
+            ['plugin.yml', 'tools.txt', 'common.txt'].each { String entry ->
+                assertTrue(jar.getEntry(entry) == null, entry)
+            }
+        }
+        ['pom', 'module'].each { String kind ->
+            String metadata = new File(library, "mclog-bukkit-0.6.0.${kind}").text
+            assertContains(metadata, 'mclog-common')
+            assertFalse(metadata.contains('mclog-tools'), kind)
+            assertFalse(metadata.toLowerCase().contains('shadow'), kind)
+        }
+    }
+
+    private void writeBukkitOnlyLayout() {
+        write('settings.gradle', '''
+rootProject.name = 'mclog'
+include 'api', 'common', 'tools', 'bukkit'
+''')
+        assertTrue(new File(projectDir, 'platforms').deleteDir())
+        writeDescriptor('bukkit')
+    }
+
+    private void writeDescriptor(String module) {
+        write("${module}/src/main/resources/plugin.yml",
+                'name: ${name}\nversion: ${version}\nmain: ${group}.Main\n')
+    }
+
+    private void assertServerJar(String folder) {
+        File libs = new File(projectDir, folder)
+        assertEquals(['MCLog-0.6.0.jar'], libs.list() as List<String>)
+        new JarFile(new File(libs, 'MCLog-0.6.0.jar')).withCloseable { JarFile jar ->
+            ['sample/Api.class', 'common.txt', 'tools.txt', 'bukkit.txt'].each { String entry ->
+                assertTrue(jar.getEntry(entry) != null, entry)
+            }
+            assertEquals('name: MCLog\nversion: 0.6.0\nmain: io.github.mcvassago.Main\n',
+                    jar.getInputStream(jar.getEntry('plugin.yml')).text)
+        }
+    }
+
+    // An empty server API from a local repository: the real ones need Java 25 and a network.
+    private void writeRootWithLocalServerApi(String extra) {
         write('repo/sample/server-api/1/server-api-1.pom', '''
 <project>
   <modelVersion>4.0.0</modelVersion>
@@ -119,21 +195,7 @@ mcengineBuild {
     engineApi = 'sample:server-api:1'
 }
 subprojects { repositories { maven { url = rootProject.file('repo'); content { includeGroup 'sample' } } } }
-''')
-
-        BuildResult result = run('--configuration-cache', 'assemble')
-
-        assertContains(result.output, 'BUILD SUCCESSFUL')
-        File libs = new File(projectDir, 'platforms/engine/build/libs')
-        assertEquals(['MCLog-0.6.0.jar'], libs.list() as List<String>)
-        new JarFile(new File(libs, 'MCLog-0.6.0.jar')).withCloseable { JarFile jar ->
-            ['sample/Api.class', 'common.txt', 'tools.txt', 'bukkit.txt'].each { String entry ->
-                assertTrue(jar.getEntry(entry) != null, entry)
-            }
-            assertEquals('name: MCLog\nversion: 0.6.0\nmain: io.github.mcvassago.Main\n',
-                    jar.getInputStream(jar.getEntry('plugin.yml')).text)
-        }
-        assertFalse(new File(projectDir, 'platforms/build').exists())
+''' + extra)
     }
 
     private void writeRoot(String body, String probe = PROBE) {

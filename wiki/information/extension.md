@@ -21,7 +21,9 @@ change them.
 | `engineApi` | `String` | `dev.folia:folia-api:26.3.build.31-stable` |
 | `junitVersion` | `String` | `6.1.3` |
 
-`bukkitApi`, `engineApi` and `junitVersion` are read only when `pluginName` is set.
+`bukkitApi`, `engineApi` and `junitVersion` are read only when `pluginName` is set, and
+`engineApi` only when the build has a shadow module. A build with `pluginName` and no
+shadow module gets its server jar from [`bukkit`](conventions.md#where-the-server-jar-comes-from).
 
 The first two lists start with a value, so both forms work:
 
@@ -54,7 +56,7 @@ mcengineBuild {
 }
 ```
 
-A plugin that publishes only its API and shades nothing in the engine automatically:
+A build without `pluginName` that publishes only its API and shades nothing:
 
 ```groovy
 mcengineBuild {

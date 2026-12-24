@@ -13,7 +13,7 @@ Outcome: the listed modules are published or shaded, and no others.
 ## When to Use
 
 - One more module, such as `tools`, must be published, or one must stop being published.
-- The server jar comes from a module that is not named `engine`.
+- The server jar comes from a module other than `bukkit`.
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ Outcome: the listed modules are published or shaded, and no others.
 | Property | Default | Effect |
 |---|---|---|
 | `publishedModules` | `['api', 'common', 'bukkit']` | `maven-publish` to GitHub Packages as `{rootProject.name}-{module}` |
-| `shadowModules` | `['engine']` | the plugin `com.gradleup.shadow` |
+| `shadowModules` | `['engine']` | the plugin `com.gradleup.shadow`; with `pluginName` set, the module builds the server jar |
 
 2. `add` keeps the default, `=` replaces it:
 
@@ -36,13 +36,14 @@ Outcome: the listed modules are published or shaded, and no others.
 mcengineBuild {
     pluginName = 'ExamplePlugin'
     publishedModules.add('tools')
-    shadowModules = [':platforms:engine']
+    shadowModules = [':server']
 }
 ```
 
 3. A listed module needs a `build.gradle`, or with `pluginName` set a `src` folder, and must be in `settings.gradle`.
-4. With `pluginName` set, every shaded module is a server jar: it bundles `api`, `common`, `tools` and `bukkit` and
-   is named `{pluginName}-{version}.jar`.
+4. With `pluginName` set, a build that has none of the `shadowModules` gets its server jar from `bukkit`, in
+   `build/libs/` of the root. Leave `shadowModules` alone for that. Otherwise every shaded module is a server jar: it
+   bundles `api`, `common`, `tools` and `bukkit` and is named `{pluginName}-{version}.jar`.
 5. A published module with no publication of its own publishes its `java` component. A module that declares a
    `publishing { }` block must be in `publishedModules`.
 6. Do not rename a published module or the root project: consumers use `{project-group}:{rootProject.name}-{module}`.

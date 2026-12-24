@@ -38,6 +38,9 @@ gets `com.gradleup.shadow` applied. Shadow 9.6.1 is a dependency of the plugin, 
 on the build classpath for every module; any other module can apply it with
 `id 'com.gradleup.shadow'` and no version.
 
+With [`pluginName`](extension.md) set and no such subproject in the build, `bukkit` gets
+Shadow instead and builds the server jar.
+
 ## Server plugins
 
 Setting [`pluginName`](extension.md) says the build is one server plugin, and adds what
@@ -46,12 +49,25 @@ every module of one needs. Without it, nothing in this section applies.
 | Module | Gets |
 |---|---|
 | Every module | `java-library`; the SpigotMC and PaperMC repositories; JUnit Jupiter with `useJUnitPlatform()`; its `compileOnly` dependencies on the test classpath; the jar name `{root project}-{module}` |
-| `bukkit` | [`bukkitApi`](extension.md) as `compileOnly`; the `api` and `common` modules as `api`; the `tools` module as `compileOnly` |
-| Shaded modules (`engine`) | [`engineApi`](extension.md) as `compileOnly`; the `api`, `common`, `tools` and `bukkit` modules, bundled; the jar name `{pluginName}-{version}.jar` |
+| `bukkit` | [`bukkitApi`](extension.md) as `compileOnly`; the `api` and `common` modules as `api`; the `tools` module as `compileOnly`; without a shaded module, also the server jar |
+| Shaded modules (`engine`), when the build has one | [`engineApi`](extension.md) as `compileOnly`; the `api`, `common`, `tools` and `bukkit` modules, bundled; the jar name `{pluginName}-{version}.jar` |
 
-A module that does not exist is skipped. In `engine`'s `plugin.yml`, `${name}`,
+A module that does not exist is skipped. In the `plugin.yml` of the module that builds
+the server jar, `${name}`,
 `${version}` and `${group}` are replaced by the plugin name, `project-version` and
 `project-group`, so a literal `$` in that file has to be written `\$`.
+
+### Where the server jar comes from
+
+| Layout | `plugin.yml` and `config.yml` in | Server jar |
+|---|---|---|
+| No shaded module (the usual one) | `bukkit/src/main/resources/` | `build/libs/{pluginName}-{version}.jar` |
+| `platforms/engine` | `platforms/engine/src/main/resources/` | `platforms/engine/build/libs/{pluginName}-{version}.jar` |
+
+`bukkit` stays a thin library when it builds the server jar: its published jar holds
+neither the other modules nor `plugin.yml`, and its POM does not name `tools`. Keep
+`platforms/engine` only when it holds code that must not be in `bukkit`, such as code
+compiled against the Folia API.
 
 How `common` and `tools` depend on the other modules differs between plugins, so they
 declare it themselves. A module with nothing of its own to declare needs no
