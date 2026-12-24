@@ -104,7 +104,7 @@ Without `pluginName` you get only identity, the toolchain, publishing and Shadow
 | `javaVersion` | `25` |
 | `bukkitApi` | `org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT` |
 | `engineApi` | `dev.folia:folia-api:26.3.build.31-stable` |
-| `junitVersion` | `6.1.2` |
+| `junitVersion` | `6.1.3` |
 | `packageRepositories` | `[]` |
 | `gitOrgName`, `gitRepository` | from `gradle.properties` |
 | `pomUrl` | `https://github.com/{gitOrgName}/{gitRepository}` |

@@ -16,7 +16,7 @@ updated: 2026-12-04
 ## Tech Stack
 
 - Groovy plugin with `@CompileStatic`, Java 17 bytecode, from `build.gradle`.
-- Gradle wrapper 9.5.0, `java-gradle-plugin`, `maven-publish`, `com.gradle.plugin-publish` 2.2.1.
+- Gradle wrapper 9.9.4, `java-gradle-plugin`, `maven-publish`, `com.gradle.plugin-publish` 2.2.1.
 - `com.gradleup.shadow:shadow-gradle-plugin:9.6.1` on the plugin classpath; Gradle TestKit with JUnit Jupiter for tests.
 
 ## Repository Map
