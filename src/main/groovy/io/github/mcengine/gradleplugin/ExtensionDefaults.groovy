@@ -26,8 +26,8 @@ final class ExtensionDefaults {
         extension.pomUrl.convention(extension.gitOrgName.zip(extension.gitRepository) { String org, String repo ->
             "https://github.com/${org}/${repo}".toString()
         })
-        extension.bukkitApi.convention('org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT')
-        extension.engineApi.convention('dev.folia:folia-api:26.3.build.5-alpha')
+        extension.bukkitApi.convention('org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT')
+        extension.engineApi.convention('dev.folia:folia-api:26.3.build.31-stable')
         extension.junitVersion.convention('6.1.2')
 
         // The first subproject reads these; a later change would leave the

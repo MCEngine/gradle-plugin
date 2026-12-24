@@ -10,6 +10,7 @@ updated: 2026-12-24
 
 ## 2026
 
+- 2026-12-24: [[2026-12-24-minecraft-26-4-defaults|Minecraft 26.4 Defaults]]
 - 2026-12-24: [[2026-12-24-agent-skills|Agent Skills]]
 - 2026-12-22: [[2026-12-22-server-plugin-conventions|Server Plugin Conventions]]
 - 2026-12-14: [[2026-12-14-convert-skills-to-skill-md|Convert Skills To SKILL.md]]

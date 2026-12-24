@@ -53,7 +53,7 @@ project-version=0.1.0
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.3.0'
+    id 'io.github.mcengine.build-logic' version '0.4.0'
 }
 
 mcengineBuild {
@@ -102,8 +102,8 @@ Without `pluginName` you get only identity, the toolchain, publishing and Shadow
 | Property | Default |
 |---|---|
 | `javaVersion` | `25` |
-| `bukkitApi` | `org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT` |
-| `engineApi` | `dev.folia:folia-api:26.3.build.5-alpha` |
+| `bukkitApi` | `org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT` |
+| `engineApi` | `dev.folia:folia-api:26.3.build.31-stable` |
 | `junitVersion` | `6.1.2` |
 | `packageRepositories` | `[]` |
 | `gitOrgName`, `gitRepository` | from `gradle.properties` |
