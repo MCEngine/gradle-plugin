@@ -26,7 +26,7 @@ updated: 2026-12-24
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
 | Build and tests | `./gradlew build` | passed | 2026-12-24 |
-| Functional tests | `./gradlew functionalTest` | 16 passed | 2026-12-22 |
+| Functional tests | `./gradlew functionalTest` | 16 passed | 2026-12-24 |
 
 ## Versions and Environment
 
@@ -37,4 +37,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-agent-skills|2026-12-24 Agent Skills]]
+- [[2026-12-24-minecraft-26-4-defaults|2026-12-24 Minecraft 26.4 Defaults]]
