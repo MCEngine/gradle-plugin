@@ -10,6 +10,7 @@ updated: 2026-12-24
 
 ## 2026
 
+- 2026-12-24: [[2026-12-24-server-jar-from-bukkit|Server Jar From Bukkit]]
 - 2026-12-24: [[2026-12-24-newest-build-dependencies|Newest Build Dependencies]]
 - 2026-12-24: [[2026-12-24-minecraft-26-4-defaults|Minecraft 26.4 Defaults]]
 - 2026-12-24: [[2026-12-24-agent-skills|Agent Skills]]

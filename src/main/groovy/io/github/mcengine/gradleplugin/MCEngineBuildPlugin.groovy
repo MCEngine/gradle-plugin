@@ -79,17 +79,16 @@ class MCEngineBuildPlugin implements Plugin<Project> {
             return
         }
 
-        boolean shadowed = matches(project, extension.shadowModules.get())
         JavaConvention.apply(project, extension)
         PackageRepositories.apply(project, extension)
         if (matches(project, extension.publishedModules.get())) {
             PublishingConvention.apply(project, extension)
         }
-        if (shadowed) {
+        if (matches(project, extension.shadowModules.get())) {
             project.pluginManager.apply(SHADOW_PLUGIN_ID)
         }
         if (serverPlugin) {
-            ServerPluginConvention.apply(project, extension, shadowed)
+            ServerPluginConvention.apply(project, extension)
         }
     }
 
@@ -99,7 +98,7 @@ class MCEngineBuildPlugin implements Plugin<Project> {
         project.buildFile.exists() || (serverPlugin && project.file('src').directory)
     }
 
-    private static boolean matches(Project project, List<String> modules) {
+    static boolean matches(Project project, List<String> modules) {
         modules.contains(project.name) || modules.contains(project.path)
     }
 }

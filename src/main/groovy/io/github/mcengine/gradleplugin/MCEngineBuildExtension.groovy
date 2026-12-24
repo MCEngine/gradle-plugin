@@ -24,7 +24,10 @@ abstract class MCEngineBuildExtension {
     /** The modules published to GitHub Packages; {@code api}, {@code common} and {@code bukkit} by default. */
     abstract ListProperty<String> getPublishedModules()
 
-    /** The modules {@code com.gradleup.shadow} is applied to; {@code engine} by default. */
+    /**
+     * The modules {@code com.gradleup.shadow} is applied to; {@code engine} by default. With
+     * {@code pluginName} set, a build that has none of them gets its server jar from {@code bukkit}.
+     */
     abstract ListProperty<String> getShadowModules()
 
     /** The Java toolchain every module compiles with; 25 by default. */

@@ -7,10 +7,11 @@ tags:
 related:
   - "[[functional-tests]]"
   - "[[0007-server-plugin-conventions-by-name]]"
+  - "[[0008-server-jar-from-bukkit]]"
   - "[[0002-configure-subprojects-in-before-evaluate]]"
 source-paths:
   - src/main/groovy/io/github/mcengine/gradleplugin/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Plugin Design
@@ -27,10 +28,12 @@ The plugin is the classes in `src/main/groovy/io/github/mcengine/gradleplugin/`,
 | `JavaConvention.groovy` | The `java` plugin, the toolchain and UTF-8 on one module. |
 | `PublishingConvention.groovy` | `maven-publish`, the artifactId, the POM and the default publication of one module. |
 | `PackageRepositories.groovy` | The registries in `packageRepositories`, each limited to its owner's group. |
-| `ServerPluginConvention.groovy` | What a server plugin's module gets when `pluginName` is set, and the `bukkit` dependencies. |
+| `ServerPluginConvention.groovy` | What a server plugin's module gets when `pluginName` is set, and which module builds the server jar. |
 | `ServerRepositories.groovy` | The SpigotMC and PaperMC repositories. |
 | `TestConvention.groovy` | JUnit Jupiter, with `compileOnly` on the test classpath. |
-| `EngineJar.groovy` | The bundled modules, the shadow jar and the expanded `plugin.yml` of a shadow module. |
+| `BukkitModule.groovy` | The dependencies of `bukkit`, and its server jar when the build has no shadow module. |
+| `EngineModule.groovy` | A shadow module that builds the server jar: the Folia API and the bundled modules. |
+| `ServerJar.groovy` | What both share: the name of the shadow jar and the expanded `plugin.yml`. |
 | `GitHubPackages.groovy` | Declares one GitHub Packages repository with the credentials of the environment. |
 
 ## Rules and Invariants
@@ -44,6 +47,7 @@ The plugin is the classes in `src/main/groovy/io/github/mcengine/gradleplugin/`,
 - **Modules match by name or by full path** (`engine` or `:platforms:engine`).
 - **The artifactId is `${rootProject.name}-${project.name}`**, so two plugins in one group do not both publish `api`. See [[0004-repository-qualified-artifact-ids]].
 - **A listed module with no publication of its own still gets `mavenJava`** from the `java` component.
+- **`bukkit` builds the server jar when no shadow module exists**, into the root `build/libs/`. Its published library stays thin: Shadow's variant is off, `tools` is only in the `bundledModules` configuration, and `plugin.yml` is left out of the library jar. See [[0008-server-jar-from-bukkit]].
 - **Missing `git-org-name` or `git-repository` fails the build** with a message naming the property, but only for a module that publishes.
 - **`developerId`, `developerName` and `developerUrl` have no default.** An unset or empty `developerId` leaves the POM `<developers>` block out. See [[0006-no-personal-pom-defaults]].
 - **Credentials come from `GITHUB_ACTOR` and `GITHUB_TOKEN`** through providers, so the configuration cache stays valid.

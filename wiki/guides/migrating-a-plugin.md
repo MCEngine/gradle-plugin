@@ -28,12 +28,26 @@ POM; and a root `clean` task.
 
 3. Remove from every module build what the [conventions](../information/conventions.md)
    already do: `plugins { }`, `repositories { }`, `publishing { }`, `base { }`,
-   `test { }`, the server API, JUnit, and in `engine` the `jar`, `shadowJar`,
-   `processResources` and export blocks. Delete a build file that ends up empty.
-4. Leave `gradle.properties` and the workflows as they are.
+   `test { }`, the server API, JUnit, and the `jar`, `shadowJar`, `processResources` and
+   export blocks of the server jar. Delete a build file that ends up empty.
+4. If `platforms/engine` holds only `plugin.yml`, `config.yml` and tests, move them to
+   `bukkit` and delete the module, as below.
+5. Leave `gradle.properties` and the workflows as they are.
 
 A build that sets no `pluginName` keeps working with its module builds unchanged, except
 that a `version` on `id 'com.gradleup.shadow'` has to go.
+
+## Removing `platforms/engine`
+
+From 0.5.0 `bukkit` builds the server jar when the build has no shaded module.
+
+1. Move `platforms/engine/src/main/resources/` to `bukkit/src/main/resources/`, and its
+   tests to `bukkit/src/test/`.
+2. Remove `include 'platforms:engine'` from `settings.gradle`, and the folder.
+3. Point tests and scripts that read the old paths at the new ones. The server jar is in
+   `build/libs/`.
+
+Keep the module when it holds code that must not be in `bukkit`.
 
 ## Check the result
 
@@ -41,7 +55,7 @@ that a `version` on `id 'com.gradleup.shadow'` has to go.
 .\gradlew.bat build; .\gradlew.bat publishToMavenLocal
 ```
 
-The build passes, the engine jar is in `platforms\engine\build\libs\`, and
+The build passes, the server jar is in `build\libs\`, and
 `~\.m2\repository\{group path}\` holds one folder per published module. For MCStory:
 `mcstory-api`, `mcstory-common` and `mcstory-bukkit`, each POM with
 `<url>https://github.com/MCIpos/mcstory</url>`.

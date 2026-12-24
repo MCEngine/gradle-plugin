@@ -19,7 +19,7 @@ Outcome: a new `@Test` case in the TestKit suite that covers one behavior of the
 
 - The sample is an MCStory-shaped build (`api`, `common`, `tools`, `bukkit`, `platforms:spigotmc`, `platforms:engine`) in a JUnit `@TempDir`, run with `GradleRunner`.
 - Assert on the probe, not on compiled output: a `gradle.projectsEvaluated` hook prints one `PROBE` line per subproject, so no Java 25 toolchain is needed.
-- No test resolves a real server API (it needs Java 25 and a network). The engine jar test uses an empty `sample:server-api` from a repository it writes.
+- No test resolves a real server API (it needs Java 25 and a network). The server jar tests use an empty `sample:server-api` from a repository it writes.
 - A test that applies Shadow pins the toolchain to the running JVM, because Shadow resolves a compiler while the module is configured.
 
 ## Steps

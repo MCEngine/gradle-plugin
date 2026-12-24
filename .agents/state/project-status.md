@@ -17,6 +17,7 @@ updated: 2026-12-24
 - GitHub Packages publishing of the listed modules with repository-qualified artifactIds: complete, see [[plugin-publishing]]
 - Shadow on the shadow modules: complete, see [[0003-shadow-on-plugin-classpath]]
 - Server plugin conventions behind `pluginName`, and `packageRepositories`: complete, see [[plugin-design]]
+- Server jar from `bukkit` in builds without a shadow module: complete, see [[0008-server-jar-from-bukkit]]
 - Skills for consumer builds in `skills/`: complete
 - TestKit functional tests: complete, see [[functional-tests]]
 - Publish and Release through the shared workflows: complete, see [[plugin-publishing]]
@@ -26,7 +27,7 @@ updated: 2026-12-24
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
 | Build and tests | `./gradlew build` | passed | 2026-12-24 |
-| Functional tests | `./gradlew functionalTest` | 16 passed | 2026-12-24 |
+| Functional tests | `./gradlew functionalTest` | 18 passed | 2026-12-24 |
 
 ## Versions and Environment
 
@@ -37,4 +38,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-minecraft-26-4-defaults|2026-12-24 Minecraft 26.4 Defaults]]
+- [[2026-12-24-server-jar-from-bukkit|2026-12-24 Server Jar From Bukkit]]

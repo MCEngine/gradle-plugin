@@ -3,7 +3,7 @@ name: Decisions Index
 description: Numbered index of the significant technical decisions recorded for this repository.
 tags:
   - agents/decision
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Decisions Index
@@ -15,3 +15,4 @@ updated: 2026-12-22
 - 0005 accepted: [[0005-module-lists-set-not-convention|Module Lists Are Set, Not Conventions]]
 - 0006 accepted: [[0006-no-personal-pom-defaults|No Personal POM Defaults]]
 - 0007 accepted: [[0007-server-plugin-conventions-by-name|Server Plugin Conventions By Name]]
+- 0008 accepted: [[0008-server-jar-from-bukkit|Server Jar From Bukkit]]

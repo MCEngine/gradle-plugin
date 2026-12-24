@@ -35,7 +35,6 @@ rootProject.name = 'exampleplugin'
 include 'api'
 include 'common'
 include 'bukkit'
-include 'platforms:engine'
 ```
 
 2. `gradle.properties`:
@@ -53,7 +52,7 @@ project-version=0.1.0
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.4.1'
+    id 'io.github.mcengine.build-logic' version '0.5.0'
 }
 
 mcengineBuild {
@@ -64,7 +63,7 @@ mcengineBuild {
 Apply it to the root project only. Set every `mcengineBuild` value here; a module cannot change it.
 
 4. Delete from the module builds what the plugin now does: `plugins { id 'java' }`, `repositories`, `publishing`,
-   `test`, the server API, JUnit, and `jar`, `shadowJar` and `processResources` setup in the engine. A module needs a
+   `test`, the server API, JUnit, and `jar`, `shadowJar` and `processResources` setup of the server jar. A module needs a
    `build.gradle` only for its own dependencies. A `com.gradleup.shadow` line in a module must have no version.
 
 5. Declare the dependencies the plugin does not add, for example `common/build.gradle`:
@@ -75,7 +74,7 @@ dependencies {
 }
 ```
 
-6. In `platforms/engine/src/main/resources/plugin.yml`, use the expanded values. Any other literal `$` in this
+6. In `bukkit/src/main/resources/plugin.yml`, use the expanded values. Any other literal `$` in this
    file must be escaped as `\$`.
 
 ```yaml
@@ -91,8 +90,8 @@ api-version: '1.20'
 |---|---|
 | every module | `group`, `version`, `mavenCentral()`, Java toolchain 25, UTF-8 |
 | every module with a build file or `src` | `java-library`, the SpigotMC and PaperMC repositories, JUnit, jar name `{rootProject.name}-{module}` |
-| `bukkit` | the Spigot API, `api` of `:api` and `:common`, `compileOnly` of `:tools` |
-| `engine` | the Folia API, the modules `api`, `common`, `tools`, `bukkit` bundled, Shadow, the expanded `plugin.yml` |
+| `bukkit` | the Spigot API, `api` of `:api` and `:common`, `compileOnly` of `:tools`, the expanded `plugin.yml`, and Shadow, which builds the server jar with `api`, `common` and `tools` bundled |
+| `platforms:engine`, only if you need it | the server jar instead of `bukkit`, for code compiled against the Folia API |
 | `api`, `common`, `bukkit` | publishing to GitHub Packages as `{rootProject.name}-{module}` |
 
 Without `pluginName` you get only identity, the toolchain, publishing and Shadow, and you declare the rest.
@@ -137,4 +136,4 @@ Such a registry serves only the group `io.github.{owner}` (lower case) and needs
 ./gradlew build
 ```
 
-`platforms/engine/build/libs/ExamplePlugin-0.1.0.jar` exists.
+`build/libs/ExamplePlugin-0.1.0.jar` exists.

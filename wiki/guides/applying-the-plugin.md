@@ -2,7 +2,7 @@
 
 How a plugin repository applies `io.github.mcengine.build-logic`. MCStory is the worked
 example; every MCEngine-family plugin has the same layout (`api`, `common`, `tools`,
-`bukkit`, `platforms/engine`).
+`bukkit`).
 
 ## 1. Clean `settings.gradle`
 
@@ -20,7 +20,6 @@ include 'api'
 include 'common'
 include 'tools'
 include 'bukkit'
-include 'platforms:engine'
 ```
 
 ## 2. Replace the root `build.gradle`
@@ -29,7 +28,7 @@ The whole root build:
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.4.1'
+    id 'io.github.mcengine.build-logic' version '0.5.0'
 }
 
 mcengineBuild {
@@ -54,8 +53,11 @@ project-version=0.2.1
 
 ## 4. Keep only what is a module's own
 
-Each module's `build.gradle` lists the dependencies nobody else has. `api` and
-`platforms/engine` usually need no file at all. `common`, for example:
+`bukkit` holds `plugin.yml` and `config.yml` in `src/main/resources/`, and the server jar
+is `build/libs/{pluginName}-{version}.jar`.
+
+Each module's `build.gradle` lists the dependencies nobody else has. `api` usually needs
+no file at all. `common`, for example:
 
 ```groovy
 dependencies {
