@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-24: [[2026-12-24-agent-skills|Agent Skills]]
 - 2026-12-22: [[2026-12-22-server-plugin-conventions|Server Plugin Conventions]]
 - 2026-12-14: [[2026-12-14-convert-skills-to-skill-md|Convert Skills To SKILL.md]]
 - 2026-12-04: [[2026-12-04-update-agent-docs|Update Agent Docs]]

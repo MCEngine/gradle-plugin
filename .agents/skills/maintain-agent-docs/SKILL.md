@@ -4,7 +4,7 @@ description: How the agent docs of MCEngine/gradle-plugin are organized and how 
 metadata:
   tags: agents/skill area/agent-docs
   related: "project-status history-index"
-  updated: "2026-12-14"
+  updated: "2026-12-24"
 ---
 
 # Maintain Agent Docs
@@ -20,7 +20,10 @@ Outcome: `AGENTS.md` and `.agents/**` stay accurate after every change to this r
 - `AGENTS.md` and everything under `.agents/` are written for AI agents. Human documentation is `README.md` and `wiki/`. Reference it by path and do not copy it.
 - These docs cover only this repository. Name other repositories (`MCEngine/actions`, the consumer plugins) only at the contract level, with no links into them.
 - Folders under `.agents/`: `plugin/` (plugin source design), `gradle-build/` (the Gradle build; not `build/`, which `.gitignore` ignores), `testing/`, `release/`, `skills/`, `state/`, `history/`, `decisions/`.
-- File names are lowercase kebab-case and unique across `.agents/`. History is `.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`. Decisions are `.agents/decisions/{NNNN}-{slug}.md`.
+- The root `skills/{skill-id}/SKILL.md` files are for users of the plugin and are published on the website: public contract only.
+- Every skill, in both places, must be followable with only its `SKILL.md`: inline the facts, one job each, links only as optional "Related".
+- When the plugin id, an extension property, a default or a convention changes, change the `skills/` file that shows it in the same commit.
+- File names are lowercase kebab-case and unique across `.agents/`, except each `SKILL.md`. History is `.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`. Decisions are `.agents/decisions/{NNNN}-{slug}.md`.
 - Inside `.agents/` link with wikilinks by file name (`[[plugin-design]]`, `[[plugin-design|Plugin Design]]`). `AGENTS.md` uses relative Markdown links.
 - Every file starts with frontmatter keys `name` then `description`, plus `tags` with exactly one type tag: `agents/entry`, `agents/overview`, `agents/domain`, `agents/skill`, `agents/state`, `agents/history` or `agents/decision`.
 - `.agents/plans/` is git-ignored scratch space.
@@ -38,7 +41,7 @@ Outcome: `AGENTS.md` and `.agents/**` stay accurate after every change to this r
 ## Verification
 
 ```bash
-find .agents -name '*.md' -exec basename {} \; | sort | uniq -d
+find .agents -name '*.md' ! -name SKILL.md -exec basename {} \; | sort | uniq -d
 for f in AGENTS.md $(find .agents -name '*.md' -not -path '.agents/plans/*'); do head -n1 "$f" | grep -qx -- '---' || echo "$f"; done
 ```
 

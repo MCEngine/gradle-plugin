@@ -24,6 +24,21 @@ mcengineBuild {
 }
 ```
 
+## Skills
+
+For using the plugin (each file is complete on its own):
+
+- [Apply the build logic](skills/gradle-plugin-apply-build-logic/SKILL.md)
+- [Change the published or shaded modules](skills/gradle-plugin-change-modules/SKILL.md)
+
+For changing this repository:
+
+- [Add an extension property](.agents/skills/add-extension-property/SKILL.md)
+- [Add a subproject convention](.agents/skills/add-subproject-convention/SKILL.md)
+- [Add a functional test](.agents/skills/add-functional-test/SKILL.md)
+- [Release a version](.agents/skills/release-a-version/SKILL.md)
+- [Maintain agent docs](.agents/skills/maintain-agent-docs/SKILL.md)
+
 ## Documentation
 
 The full documentation is at <https://mcengine.github.io/mcengine/gradle-plugin/>:
