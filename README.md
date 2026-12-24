@@ -16,7 +16,7 @@ repositories:
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.4.0'
+    id 'io.github.mcengine.build-logic' version '0.4.1'
 }
 
 mcengineBuild {
