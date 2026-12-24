@@ -27,6 +27,7 @@ updated: 2026-12-04
 | `src/functionalTest/` | TestKit tests against a sample plugin layout. |
 | `build.gradle`, `settings.gradle`, `gradle.properties` | The plugin build, its publishing and `project-version`. |
 | `.github/workflows/` | `publish.yml` and `release.yml`, callers of the shared workflows. |
+| `skills/` | Published skills for builds that use the plugin, one job per file. |
 | `wiki/` | Human documentation and per-version change logs in `wiki/logs/`. |
 
 ## Key Boundaries
@@ -49,11 +50,18 @@ updated: 2026-12-04
 
 ## Skills
 
+For changing this repository:
+
 - [Add an Extension Property](.agents/skills/add-extension-property/SKILL.md): a new `mcengineBuild { }` setting
 - [Add a Subproject Convention](.agents/skills/add-subproject-convention/SKILL.md): a new convention applied to modules
 - [Add a Functional Test](.agents/skills/add-functional-test/SKILL.md): cover a behavior with TestKit
 - [Release a Version](.agents/skills/release-a-version/SKILL.md): a `release/{version}` pull request
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
+
+For using the plugin in another build (published, public contract only):
+
+- [gradle-plugin-apply-build-logic](skills/gradle-plugin-apply-build-logic/SKILL.md): set up a plugin build.
+- [gradle-plugin-change-modules](skills/gradle-plugin-change-modules/SKILL.md): choose published and shaded modules.
 
 ## State and History
 
