@@ -31,7 +31,7 @@ updated: 2026-12-25
 
 ## Versions and Environment
 
-- Plugin version `0.5.0`: `project-version` in `gradle.properties`.
+- Plugin version `0.5.1`: `project-version` in `gradle.properties`.
 - Gradle wrapper 9.9.4: `gradle/wrapper/gradle-wrapper.properties`.
 - Java 17 bytecode, Groovy: `build.gradle`.
 - `com.gradle.plugin-publish` 2.2.1 and `shadow-gradle-plugin` 9.6.1: `build.gradle`.
