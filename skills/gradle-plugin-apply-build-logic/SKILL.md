@@ -52,7 +52,7 @@ project-version=0.1.0
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.5.0'
+    id 'io.github.mcengine.build-logic' version '0.5.1'
 }
 
 mcengineBuild {
