@@ -84,24 +84,53 @@ include 'api', 'common', 'bukkit', 'platforms:engine'
     @Test
     void packageRepositoriesAddOneRegistryEach() {
         writeRoot('''
-mcengineBuild { packageRepositories = ['MCEngine/plugin-libs'] }
+mcengineBuild { packageRepositories = ['MCEngine/mclibs'] }
 ''', '''
 gradle.projectsEvaluated {
-    def repository = project(':api').repositories.getByName('GitHubPackages-plugin-libs')
+    def repository = project(':api').repositories.getByName('GitHubPackages-mclibs')
     println "URL ${repository.url}"
 }
 ''')
 
         BuildResult result = run('help')
 
-        assertContains(result.output, 'URL https://maven.pkg.github.com/MCEngine/plugin-libs')
+        assertContains(result.output, 'URL https://maven.pkg.github.com/MCEngine/mclibs')
+    }
+
+    @Test
+    void aGroupOfPackageRepositoriesIsNeverLookedUpElsewhere() {
+        writeRoot('''
+mcengineBuild { packageRepositories = ['MCEngine/mclibs'] }
+subprojects { repositories { maven { name = 'Local'; url = rootProject.file('repo') } } }
+''', '''
+gradle.projectsEvaluated {
+    // Only the others are left, so the error lists each one that was asked.
+    def repositories = project(':api').repositories
+    repositories.remove(repositories.getByName('GitHubPackages-mclibs'))
+}
+''')
+        write('api/build.gradle', '''
+configurations { probe }
+dependencies { probe 'io.github.mcengine:missing:1' }
+tasks.register('probe') {
+    def files = configurations.probe
+    inputs.files(files)
+    doLast { files.files }
+}
+''')
+
+        String output = runner(':api:probe').buildAndFail().output
+
+        assertContains(output, 'Could not find io.github.mcengine:missing:1')
+        assertContains(output, '/repo/io/github/mcengine/missing/1/missing-1.pom')
+        assertFalse((output =~ /https:\S+missing-1\.pom/).find(), output)
     }
 
     @Test
     void failsOnAPackageRepositoryWithoutAnOwner() {
-        writeRoot("mcengineBuild { packageRepositories = ['plugin-libs'] }\n")
+        writeRoot("mcengineBuild { packageRepositories = ['mclibs'] }\n")
 
-        assertContains(runner('help').buildAndFail().output, "needs 'owner/repository', not 'plugin-libs'")
+        assertContains(runner('help').buildAndFail().output, "needs 'owner/repository', not 'mclibs'")
     }
 
     @Test

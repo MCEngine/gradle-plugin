@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of MCEngine/gradle-plugin, including implemented capabilities, build and test health, and versions.
 tags:
   - agents/state
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Project Status
@@ -26,8 +26,8 @@ updated: 2026-12-24
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed | 2026-12-24 |
-| Functional tests | `./gradlew functionalTest` | 18 passed | 2026-12-24 |
+| Build and tests | `./gradlew build` | passed | 2026-12-25 |
+| Functional tests | `./gradlew functionalTest` | 19 passed | 2026-12-25 |
 
 ## Versions and Environment
 
@@ -38,4 +38,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-server-jar-from-bukkit|2026-12-24 Server Jar From Bukkit]]
+- [[2026-12-25-security-audit|2026-12-25 Security Audit]]
