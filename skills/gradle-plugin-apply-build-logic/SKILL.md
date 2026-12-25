@@ -114,7 +114,7 @@ To use libraries that another repository publishes to GitHub Packages:
 ```groovy
 mcengineBuild {
     pluginName = 'ExamplePlugin'
-    packageRepositories = ['MCEngine/plugin-libs']
+    packageRepositories = ['MCEngine/mclibs']
 }
 ```
 

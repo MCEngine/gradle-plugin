@@ -41,7 +41,7 @@ A server plugin that uses another repository's library:
 ```groovy
 mcengineBuild {
     pluginName = 'MCLog'
-    packageRepositories = ['MCEngine/plugin-libs']
+    packageRepositories = ['MCEngine/mclibs']
 }
 ```
 

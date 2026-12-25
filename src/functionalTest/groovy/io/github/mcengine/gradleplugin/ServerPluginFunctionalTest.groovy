@@ -84,29 +84,29 @@ include 'api', 'common', 'bukkit', 'platforms:engine'
     @Test
     void packageRepositoriesAddOneRegistryEach() {
         writeRoot('''
-mcengineBuild { packageRepositories = ['MCEngine/plugin-libs'] }
+mcengineBuild { packageRepositories = ['MCEngine/mclibs'] }
 ''', '''
 gradle.projectsEvaluated {
-    def repository = project(':api').repositories.getByName('GitHubPackages-plugin-libs')
+    def repository = project(':api').repositories.getByName('GitHubPackages-mclibs')
     println "URL ${repository.url}"
 }
 ''')
 
         BuildResult result = run('help')
 
-        assertContains(result.output, 'URL https://maven.pkg.github.com/MCEngine/plugin-libs')
+        assertContains(result.output, 'URL https://maven.pkg.github.com/MCEngine/mclibs')
     }
 
     @Test
     void aGroupOfPackageRepositoriesIsNeverLookedUpElsewhere() {
         writeRoot('''
-mcengineBuild { packageRepositories = ['MCEngine/plugin-libs'] }
+mcengineBuild { packageRepositories = ['MCEngine/mclibs'] }
 subprojects { repositories { maven { name = 'Local'; url = rootProject.file('repo') } } }
 ''', '''
 gradle.projectsEvaluated {
     // Only the others are left, so the error lists each one that was asked.
     def repositories = project(':api').repositories
-    repositories.remove(repositories.getByName('GitHubPackages-plugin-libs'))
+    repositories.remove(repositories.getByName('GitHubPackages-mclibs'))
 }
 ''')
         write('api/build.gradle', '''
@@ -128,9 +128,9 @@ tasks.register('probe') {
 
     @Test
     void failsOnAPackageRepositoryWithoutAnOwner() {
-        writeRoot("mcengineBuild { packageRepositories = ['plugin-libs'] }\n")
+        writeRoot("mcengineBuild { packageRepositories = ['mclibs'] }\n")
 
-        assertContains(runner('help').buildAndFail().output, "needs 'owner/repository', not 'plugin-libs'")
+        assertContains(runner('help').buildAndFail().output, "needs 'owner/repository', not 'mclibs'")
     }
 
     @Test
