@@ -78,6 +78,8 @@ declare it themselves. A module with nothing of its own to declare needs no
 Each `owner/repository` in [`packageRepositories`](extension.md) adds that repository's
 GitHub Packages registry to every module. It is asked only for the group
 `io.github.{owner}`, in lower case, and it needs `GITHUB_ACTOR` and `GITHUB_TOKEN`.
+No other remote repository is asked for that group, so nobody can offer a library of the
+same name on Maven Central. Local folders, such as `mavenLocal()`, are still asked.
 
 ## When it happens
 

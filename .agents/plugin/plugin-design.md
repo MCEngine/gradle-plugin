@@ -11,7 +11,7 @@ related:
   - "[[0002-configure-subprojects-in-before-evaluate]]"
 source-paths:
   - src/main/groovy/io/github/mcengine/gradleplugin/
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Plugin Design
@@ -27,7 +27,7 @@ The plugin is the classes in `src/main/groovy/io/github/mcengine/gradleplugin/`,
 | `ExtensionDefaults.groovy` | Creates the extension, sets every default and finalizes the values on read. |
 | `JavaConvention.groovy` | The `java` plugin, the toolchain and UTF-8 on one module. |
 | `PublishingConvention.groovy` | `maven-publish`, the artifactId, the POM and the default publication of one module. |
-| `PackageRepositories.groovy` | The registries in `packageRepositories`, each limited to its owner's group. |
+| `PackageRepositories.groovy` | The registries in `packageRepositories`, each limited to its owner's group. Every other remote repository is closed for that group. |
 | `ServerPluginConvention.groovy` | What a server plugin's module gets when `pluginName` is set, and which module builds the server jar. |
 | `ServerRepositories.groovy` | The SpigotMC and PaperMC repositories. |
 | `TestConvention.groovy` | JUnit Jupiter, with `compileOnly` on the test classpath. |
@@ -45,6 +45,7 @@ The plugin is the classes in `src/main/groovy/io/github/mcengine/gradleplugin/`,
 - **Extension values are read once.** Every property is in the `values` list of `ExtensionDefaults.create` and uses `finalizeValueOnRead()`, so the first configured subproject fixes them for all.
 - **Module lists are set, not conventions.** `publishedModules` (default `api`, `common`, `bukkit`) and `shadowModules` (default `engine`) start with `set(...)`, so `publishedModules.add('tools')` extends the default. See [[0005-module-lists-set-not-convention]].
 - **Modules match by name or by full path** (`engine` or `:platforms:engine`).
+- **A group of `packageRepositories` is only looked up in GitHub Packages** and in local folders such as `mavenLocal()`, never in Maven Central, SpigotMC, PaperMC or a remote repository a module adds. Keep it so: a stranger could offer a library of the same name there.
 - **The artifactId is `${rootProject.name}-${project.name}`**, so two plugins in one group do not both publish `api`. See [[0004-repository-qualified-artifact-ids]].
 - **A listed module with no publication of its own still gets `mavenJava`** from the `java` component.
 - **`bukkit` builds the server jar when no shadow module exists**, into the root `build/libs/`. Its published library stays thin: Shadow's variant is off, `tools` is only in the `bundledModules` configuration, and `plugin.yml` is left out of the library jar. See [[0008-server-jar-from-bukkit]].

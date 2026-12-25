@@ -21,7 +21,7 @@ How a consumer's modules are published, and this plugin's own coordinates, are i
 ## Where It Goes
 
 - **GitHub Packages:** the plugin jar and the plugin marker, through the `GitHubPackages` repository in `build.gradle`, using `GITHUB_ACTOR` and `GITHUB_TOKEN`.
-- **Gradle Plugin Portal:** through `com.gradle.plugin-publish`. The Publish caller passes `publish-plugin-portal: true` and `secrets: inherit`, so the shared workflow can read `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET`.
+- **Gradle Plugin Portal:** through `com.gradle.plugin-publish`. The Publish caller passes `publish-plugin-portal: true` and the two secrets `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET` by name, and no other secret.
 - **GitHub release:** Release attaches `build/libs/gradle-plugin-{version}.jar`, named in the `jars` input of `.github/workflows/release.yml`.
 
 ## Release Flow
