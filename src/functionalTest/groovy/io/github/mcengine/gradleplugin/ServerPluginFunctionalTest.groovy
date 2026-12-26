@@ -49,6 +49,7 @@ project-version=0.6.0
         write('tools/src/main/resources/tools.txt', 'tools')
         write('bukkit/src/main/resources/bukkit.txt', 'bukkit')
         writeDescriptor('platforms/engine')
+        write('LICENSE', 'The license')
         writeRoot('')
     }
 
@@ -208,6 +209,7 @@ include 'api', 'common', 'tools', 'bukkit'
             }
             assertEquals('name: MCLog\nversion: 0.6.0\nmain: io.github.mcvassago.Main\n',
                     jar.getInputStream(jar.getEntry('plugin.yml')).text)
+            assertEquals('The license', jar.getInputStream(jar.getEntry('META-INF/LICENSE')).text)
         }
     }
 

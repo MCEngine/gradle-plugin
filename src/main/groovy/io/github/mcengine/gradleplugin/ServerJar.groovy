@@ -3,10 +3,11 @@ package io.github.mcengine.gradleplugin
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import groovy.transform.CompileStatic
 import org.gradle.api.Project
+import org.gradle.api.file.CopySpec
 import org.gradle.api.file.FileCopyDetails
 import org.gradle.language.jvm.tasks.ProcessResources
 
-/** The server jar, {@code {pluginName}-{version}.jar}, of the module that has the {@code plugin.yml}. */
+/** The server jar, {@code {pluginName}-{version}.jar}, of the module that has the {@code plugin.yml}, with the LICENSE of the repository. */
 @CompileStatic
 final class ServerJar {
 
@@ -18,6 +19,8 @@ final class ServerJar {
             jar.archiveBaseName.set(pluginName)
             jar.archiveClassifier.set('')
             jar.mergeServiceFiles()
+            // A license says that its text goes with every copy. A build without the file gets nothing.
+            jar.from(project.rootProject.file('LICENSE')) { CopySpec spec -> spec.into('META-INF') }
         }
         expandDescriptor(project, pluginName)
     }
