@@ -9,7 +9,7 @@ updated: 2026-12-26
 # Project Status
 
 > [!abstract] Snapshot
-> Version 0.5.1 of the `io.github.mcengine.build-logic` convention plugin is released on GitHub Packages and the Gradle Plugin Portal. Planned work is in [[open-work]].
+> Version 0.6.0 of the `io.github.mcengine.build-logic` convention plugin is released on GitHub Packages and the Gradle Plugin Portal. Planned work is in [[open-work]].
 
 ## Implemented Capabilities
 
@@ -32,7 +32,7 @@ updated: 2026-12-26
 
 ## Versions and Environment
 
-- Plugin version `0.5.1`: `project-version` in `gradle.properties`.
+- Plugin version `0.6.0`: `project-version` in `gradle.properties`.
 - Gradle wrapper 9.9.4: `gradle/wrapper/gradle-wrapper.properties`.
 - Java 17 bytecode, Groovy: `build.gradle`.
 - `com.gradle.plugin-publish` 2.2.1 and `shadow-gradle-plugin` 9.6.1: `build.gradle`.
