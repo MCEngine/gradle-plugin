@@ -49,6 +49,7 @@ The plugin is the classes in `src/main/groovy/io/github/mcengine/gradleplugin/`,
 - **The artifactId is `${rootProject.name}-${project.name}`**, so two plugins in one group do not both publish `api`. See [[0004-repository-qualified-artifact-ids]].
 - **A listed module with no publication of its own still gets `mavenJava`** from the `java` component.
 - **`bukkit` builds the server jar when no shadow module exists**, into the root `build/libs/`. Its published library stays thin: Shadow's variant is off, `tools` is only in the `bundledModules` configuration, and `plugin.yml` is left out of the library jar. See [[0008-server-jar-from-bukkit]].
+- **The server jar carries the `LICENSE` of the repository** as `META-INF/LICENSE`, because every license here asks for its text beside each copy. A build without the file gets nothing. `ServerJar` adds it.
 - **Missing `git-org-name` or `git-repository` fails the build** with a message naming the property, but only for a module that publishes.
 - **`developerId`, `developerName` and `developerUrl` have no default.** An unset or empty `developerId` leaves the POM `<developers>` block out. See [[0006-no-personal-pom-defaults]].
 - **Credentials come from `GITHUB_ACTOR` and `GITHUB_TOKEN`** through providers, so the configuration cache stays valid.

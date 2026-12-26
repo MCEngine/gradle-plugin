@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of MCEngine/gradle-plugin, including implemented capabilities, build and test health, and versions.
 tags:
   - agents/state
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Project Status
@@ -18,6 +18,7 @@ updated: 2026-12-25
 - Shadow on the shadow modules: complete, see [[0003-shadow-on-plugin-classpath]]
 - Server plugin conventions behind `pluginName`, and `packageRepositories`: complete, see [[plugin-design]]
 - Server jar from `bukkit` in builds without a shadow module: complete, see [[0008-server-jar-from-bukkit]]
+- `LICENSE` of the repository inside the server jar: complete, see [[plugin-design]]
 - Skills for consumer builds in `skills/`: complete
 - TestKit functional tests: complete, see [[functional-tests]]
 - Publish and Release through the shared workflows: complete, see [[plugin-publishing]]
@@ -26,8 +27,8 @@ updated: 2026-12-25
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed | 2026-12-25 |
-| Functional tests | `./gradlew functionalTest` | 19 passed | 2026-12-25 |
+| Build and tests | `./gradlew build` | passed | 2026-12-26 |
+| Functional tests | `./gradlew functionalTest` | 19 passed | 2026-12-26 |
 
 ## Versions and Environment
 
@@ -38,4 +39,4 @@ updated: 2026-12-25
 
 ## Last Change
 
-- [[2026-12-25-security-audit|2026-12-25 Security Audit]]
+- [[2026-12-26-license-in-server-jar|2026-12-26 License in the Server Jar]]
