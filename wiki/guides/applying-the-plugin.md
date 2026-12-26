@@ -28,7 +28,7 @@ The whole root build:
 
 ```groovy
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.5.1'
+    id 'io.github.mcengine.build-logic' version '0.6.0'
 }
 
 mcengineBuild {
